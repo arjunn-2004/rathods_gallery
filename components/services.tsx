@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { useState } from 'react'
 import { SERVICES } from '@/lib/services'
 import { cn } from '@/lib/utils'
+import { SectionHeading } from './section-heading'
 
 export function Services() {
   const [activeIndex, setActiveIndex] = useState(0)
@@ -13,17 +14,17 @@ export function Services() {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="bg-ink px-5 py-28 md:px-12 md:py-40"
+      className="relative overflow-hidden bg-ink px-5 py-28 md:px-12 md:py-40"
     >
       <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-12 md:gap-x-10">
         <div className="order-2 md:order-1 md:col-span-7">
-          <p className="eyebrow">Services</p>
-          <h2
+          <SectionHeading
             id="services-heading"
-            className="mt-6 font-display text-[clamp(3rem,8vw,8.5rem)] leading-[0.88] text-ivory uppercase"
-          >
-            What we capture
-          </h2>
+            eyebrow="Services"
+            title="What we"
+            accent="capture."
+            watermark="Services"
+          />
 
           <ol className="mt-12 border-t border-ivory/10">
             {SERVICES.map((service, index) => {

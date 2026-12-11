@@ -17,7 +17,7 @@ export const CAMERA: EquipmentItem = {
   id: 'sony-m3',
   name: 'Sony M3',
   model: '/models/sony-m3.glb',
-  image: '/images/equipment/sony-alpha-a7iii.jpg',
+  image: '/images/equipment/sony-alpha-a7iii.png',
   alt: 'Full-frame mirrorless camera body on a black studio background',
 }
 
@@ -27,7 +27,7 @@ export const LENSES: EquipmentItem[] = [
     name: 'Sony 35mm',
     description: 'Environmental portraits and storytelling.',
     model: '/models/sony-35mm.glb',
-    image: '/images/equipment/lens-sony-35mm.jpg',
+    image: '/images/equipment/lens-sony-35mm.png',
     alt: 'Sony 35mm prime lens standing upright on a black background',
   },
   {
@@ -35,7 +35,7 @@ export const LENSES: EquipmentItem[] = [
     name: 'Sony 50mm',
     description: 'Natural perspectives and everyday moments.',
     model: '/models/sony-50mm.glb',
-    image: '/images/equipment/lens-sony-50mm.jpg',
+    image: '/images/equipment/lens-sony-50mm.png',
     alt: 'Sony 50mm prime lens standing upright on a black background',
   },
   {
@@ -43,7 +43,7 @@ export const LENSES: EquipmentItem[] = [
     name: 'Sony 85mm',
     description: 'Portraits and beautiful subject separation.',
     model: '/models/sony-85mm.glb',
-    image: '/images/equipment/lens-sony-85mm.jpg',
+    image: '/images/equipment/lens-sony-85mm.png',
     alt: 'Sony 85mm portrait lens standing upright on a black background',
   },
 ]
@@ -52,6 +52,6 @@ export const GIMBAL: EquipmentItem = {
   id: 'rs3-mini',
   name: 'RS 3 Mini',
   model: '/models/rs3-mini.glb',
-  image: '/images/equipment/rs3-mini.jpg',
+  image: '/images/equipment/rs3-mini.png',
   alt: 'Compact three-axis camera gimbal stabilizer on a black background',
 }

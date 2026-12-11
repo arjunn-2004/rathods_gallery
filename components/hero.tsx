@@ -18,7 +18,6 @@ type HeroProps = {
 export function Hero({ ready }: HeroProps) {
   const reduced = useReducedMotion()
   const sectionRef = useRef<HTMLElement>(null)
-  const mediaRef = useRef<HTMLDivElement>(null)
 
   useGSAP(
     () => {
@@ -27,18 +26,6 @@ export function Hero({ ready }: HeroProps) {
       const fades = sectionRef.current?.querySelectorAll<HTMLElement>('[data-hero-fade]') ?? []
       gsap.set(lines, { yPercent: 110 })
       gsap.set(fades, { opacity: 0, y: 24 })
-
-      if (mediaRef.current) {
-        gsap.fromTo(
-          mediaRef.current,
-          { yPercent: -4 },
-          {
-            yPercent: 8,
-            ease: 'none',
-            scrollTrigger: { trigger: sectionRef.current, start: 'top top', end: 'bottom top', scrub: true },
-          },
-        )
-      }
     },
     { scope: sectionRef, dependencies: [reduced] },
   )
@@ -68,7 +55,7 @@ export function Hero({ ready }: HeroProps) {
 
   return (
     <section id="home" ref={sectionRef} aria-label="Introduction" className="relative h-full w-full overflow-hidden bg-black">
-      <div ref={mediaRef} className="absolute -inset-y-[8%] inset-x-0">
+      <div className="absolute inset-0">
         <Image
           src={HERO_POSTER}
           alt=""

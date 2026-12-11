@@ -5,6 +5,7 @@ import { useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import { useReducedMotion } from '@/hooks/use-reduced-motion'
 import { revealElements } from '@/lib/motion'
+import { SectionHeading } from './section-heading'
 import { OWNER_PORTRAIT, PHOTO_BEHIND_THE_SCENES } from '@/lib/portfolio'
 
 export function About() {
@@ -24,7 +25,7 @@ export function About() {
       ref={sectionRef}
       id="about"
       aria-labelledby="about-heading"
-      className="bg-ink px-5 py-28 md:px-12 md:py-44"
+      className="relative overflow-hidden bg-ink px-5 py-28 md:px-12 md:py-44"
     >
       <div className="mx-auto grid max-w-[1600px] gap-14 md:grid-cols-12 md:gap-x-10">
         <div data-reveal className="relative aspect-[4/5] overflow-hidden bg-black md:col-span-5 md:col-start-1">
@@ -41,13 +42,13 @@ export function About() {
         </div>
 
         <div className="flex flex-col justify-center md:col-span-6 md:col-start-7">
-          <p className="eyebrow">About</p>
-          <h2
+          <SectionHeading
             id="about-heading"
-            className="mt-6 font-display text-[clamp(3.5rem,9vw,9rem)] leading-[0.88] text-ivory uppercase"
-          >
-            Behind the lens.
-          </h2>
+            eyebrow="About"
+            title="Behind the"
+            accent="lens."
+            watermark="About"
+          />
           <p className="mt-10 max-w-xl text-lg leading-relaxed text-ivory/75">
             At Rathod&apos;s Gallery, we believe every moment has a story worth telling. Through photography,
             cinematic filmmaking and creative storytelling, we capture genuine emotions and transform them into
