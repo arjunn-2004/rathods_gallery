@@ -52,7 +52,7 @@ export function GimbalShowcase() {
 
       <div
         ref={productRef}
-        className="relative z-10 h-[min(88vw,720px)] w-[min(88vw,720px)] md:h-[min(56vw,760px)] md:w-[min(56vw,760px)]"
+        className="relative z-10 h-[min(96vw,720px)] w-[min(96vw,720px)] md:h-[min(56vw,760px)] md:w-[min(56vw,760px)]"
       >
         <EquipmentViewer
           model={GIMBAL.model}
@@ -62,7 +62,7 @@ export function GimbalShowcase() {
         />
       </div>
 
-      <p className="relative z-10 mt-6 text-sm tracking-[0.35em] text-ivory/80 uppercase">
+      <p className="relative z-10 mt-6 px-6 text-center text-sm tracking-[0.35em] text-ivory/80 uppercase">
         Every movement. Cinematic.
       </p>
     </div>

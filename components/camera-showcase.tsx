@@ -45,7 +45,7 @@ export function CameraShowcase() {
 
           <div
             data-camera-body
-            className="absolute inset-x-[6%] top-[30%] bottom-0 z-10 md:inset-x-[14%] md:top-[24%]"
+            className="absolute inset-x-[2%] top-[24%] bottom-0 z-10 md:inset-x-[14%] md:top-[24%]"
           >
             <EquipmentViewer
               model={CAMERA.model}

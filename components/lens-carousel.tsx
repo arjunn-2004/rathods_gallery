@@ -74,7 +74,7 @@ export function LensCarousel() {
           onPointerDown={handlePointerDown}
           onPointerUp={handlePointerUp}
           onPointerCancel={() => (dragStartX.current = null)}
-          className="relative mt-12 h-[min(78vw,470px)] touch-pan-y overflow-hidden outline-none select-none focus-visible:outline-offset-[-4px] md:h-[520px]"
+          className="relative mt-12 h-[min(92vw,470px)] touch-pan-y overflow-hidden outline-none select-none focus-visible:outline-offset-[-4px] md:h-[520px]"
         >
           {LENSES.map((item, index) => {
             const offset = signedOffset(index, active, count)
@@ -86,9 +86,9 @@ export function LensCarousel() {
                 aria-roledescription="slide"
                 aria-label={`${index + 1} of ${count}: ${item.name}`}
                 aria-hidden={!isActive}
-                className="absolute top-1/2 left-1/2 size-[min(62vw,400px)] transition-[translate,scale,opacity] duration-[900ms] ease-(--ease-cinematic)"
+                className="absolute top-1/2 left-1/2 size-[min(74vw,420px)] transition-[translate,scale,opacity] duration-[900ms] ease-(--ease-cinematic)"
                 style={{
-                  translate: `calc(-50% + ${offset * 115}%) -50%`,
+                  translate: `calc(-50% + ${offset * 105}%) -50%`,
                   scale: isActive ? 1 : 0.7,
                   opacity: isActive ? 1 : Math.abs(offset) === 1 ? 0.3 : 0,
                   zIndex: isActive ? 2 : 1,
@@ -99,11 +99,11 @@ export function LensCarousel() {
                     model={item.model}
                     image={item.image}
                     alt={item.alt}
-                    sizes="(min-width: 768px) 400px, 62vw"
+                    sizes="(min-width: 768px) 420px, 74vw"
                     priority
                   />
                 ) : (
-                  <Image src={item.image} alt="" fill sizes="(min-width: 768px) 400px, 62vw" className="object-contain" />
+                  <Image src={item.image} alt="" fill sizes="(min-width: 768px) 420px, 74vw" className="object-contain" />
                 )}
               </div>
             )
