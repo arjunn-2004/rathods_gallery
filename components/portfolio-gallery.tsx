@@ -7,18 +7,8 @@ import { parallaxElements, revealElements } from '@/lib/motion'
 import { WORK_FILTERS, WORK_ITEMS, type WorkCategory, type WorkItem } from '@/lib/portfolio'
 import { cn } from '@/lib/utils'
 import { PhotoLightbox } from './photo-lightbox'
-import { ReelFilmstrip } from './reel-filmstrip'
 import { VideoLightbox } from './video-lightbox'
 import { WorkTile } from './work-tile'
-
-const GRID_SPANS = [
-  'md:col-span-7',
-  'md:col-span-5 md:mt-48',
-  'md:col-span-5',
-  'md:col-span-7 md:mt-24',
-  'md:col-span-6',
-  'md:col-span-6 md:mt-40',
-]
 
 export function PortfolioGallery() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -31,8 +21,6 @@ export function PortfolioGallery() {
     () => WORK_ITEMS.filter((item) => filter === 'all' || item.categories.includes(filter)),
     [filter],
   )
-  const gridItems = items.filter((item) => item.orientation !== 'vertical')
-  const reelItems = items.filter((item) => item.orientation === 'vertical')
   const photoItems = items.filter((item) => item.kind === 'photo')
 
   useGSAP(
@@ -96,9 +84,13 @@ export function PortfolioGallery() {
           ))}
         </div>
 
-        <ul className="mt-16 grid grid-cols-1 gap-x-6 gap-y-20 md:grid-cols-12 md:gap-y-28">
-          {gridItems.map((item, index) => (
-            <li key={item.id} data-reveal className={cn('w-full', GRID_SPANS[index % GRID_SPANS.length])}>
+        <ul
+          tabIndex={0}
+          aria-label="Work gallery, scroll horizontally to see more"
+          className="mt-16 -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-5 px-5 pb-6 md:-mx-12 md:gap-8 md:scroll-px-12 md:px-12"
+        >
+          {items.map((item) => (
+            <li key={item.id} data-reveal className="w-[78vw] shrink-0 snap-start md:w-[38vw] lg:w-[30vw]">
               <WorkTile
                 item={item}
                 onOpen={(selected) => (selected.kind === 'video' ? setVideoItem(selected) : openPhoto(selected))}
@@ -106,13 +98,6 @@ export function PortfolioGallery() {
             </li>
           ))}
         </ul>
-
-        {reelItems.length > 0 && (
-          <ReelFilmstrip
-            items={reelItems}
-            onOpen={(selected) => setVideoItem(selected)}
-          />
-        )}
       </div>
 
       <PhotoLightbox

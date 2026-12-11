@@ -68,42 +68,20 @@ export function Navbar({ visible }: NavbarProps) {
       >
         <nav
           aria-label="Primary"
-          className="mx-auto grid h-20 max-w-[1800px] grid-cols-[1fr_auto] items-center gap-6 px-5 md:grid-cols-[1fr_auto_1fr] md:px-10"
+          className="mx-auto grid h-20 max-w-[1800px] grid-cols-[1fr_auto] items-center gap-6 px-5 md:px-10"
         >
           <a href="#home" className="font-display text-2xl tracking-wide text-ivory uppercase">
             Rathod&apos;s <span className="text-gold">Gallery</span>
           </a>
 
-          <ul className="hidden items-center gap-8 md:flex">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.id}>
-                <a
-                  href={`#${item.id}`}
-                  aria-current={activeId === item.id ? 'true' : undefined}
-                  className={cn(
-                    'text-xs font-semibold tracking-[0.22em] uppercase transition-colors hover:text-gold-light',
-                    activeId === item.id ? 'text-gold' : 'text-ivory/75',
-                  )}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          <div className="flex items-center justify-end gap-3">
-            <div className="hidden md:block">
-              <MagneticLink href={BOOKING_HREF} external>
-                Book a Shoot
-              </MagneticLink>
-            </div>
+          <div className="flex items-center justify-end">
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               aria-label="Open menu"
-              className="inline-flex size-11 items-center justify-center text-ivory md:hidden"
+              className="inline-flex size-11 items-center justify-center text-ivory"
             >
               <Menu aria-hidden="true" className="size-6" />
             </button>
@@ -115,7 +93,7 @@ export function Navbar({ visible }: NavbarProps) {
         id="mobile-menu"
         aria-hidden={!menuOpen}
         className={cn(
-          'fixed inset-0 z-50 flex flex-col bg-black px-5 pt-24 pb-10 transition-[opacity,visibility] duration-500 md:hidden',
+          'fixed inset-0 z-50 flex flex-col overflow-y-auto bg-black px-5 pt-24 pb-10 transition-[opacity,visibility] duration-500',
           menuOpen ? 'visible opacity-100' : 'invisible opacity-0',
         )}
       >
@@ -137,7 +115,7 @@ export function Navbar({ visible }: NavbarProps) {
                 onClick={() => setMenuOpen(false)}
                 style={{ transitionDelay: menuOpen ? `${120 + index * 70}ms` : '0ms' }}
                 className={cn(
-                  'block font-display text-[16vw] leading-[0.95] uppercase transition-[transform,opacity,color] duration-700 ease-(--ease-cinematic)',
+                  'block font-display text-[clamp(2.5rem,min(16vw,9vh),10rem)] leading-[0.95] uppercase transition-[transform,opacity,color] duration-700 ease-(--ease-cinematic)',
                   menuOpen ? 'translate-y-0 opacity-100' : 'translate-y-[110%] opacity-0',
                   activeId === item.id ? 'text-gold' : 'text-ivory',
                 )}
