@@ -31,7 +31,7 @@ export function Footer() {
           Rathod&apos;s Gallery
         </p>
 
-        <div className="mt-10 flex flex-col gap-3 text-xs tracking-[0.15em] text-ivory/50 md:flex-row md:justify-between">
+        <div className="mt-10 flex flex-col gap-3 pr-20 text-xs tracking-[0.15em] text-ivory/50 md:flex-row md:justify-between md:pr-24">
           <p>
             &copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.
           </p>

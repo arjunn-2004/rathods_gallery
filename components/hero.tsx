@@ -94,8 +94,8 @@ export function Hero({ ready }: HeroProps) {
 
       <div className="absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.92)_0%,rgb(0_0_0/0.45)_48%,rgb(0_0_0/0.3)_100%)]" />
 
-      <div className="relative flex h-full flex-col justify-end px-5 pb-24 md:px-12 md:pb-28">
-        <h1 className="max-w-[1500px] font-display text-[14vw] leading-[0.86] text-ivory uppercase md:text-[clamp(4.5rem,10.5vw,11rem)]">
+      <div className="relative flex h-full flex-col justify-end px-5 pt-28 pb-24 md:px-12 md:pb-28">
+        <h1 className="max-w-[1500px] font-display text-[min(14vw,17svh)] leading-[0.86] text-ivory uppercase md:text-[min(10vw,15svh,11rem)]">
           <span className="block overflow-hidden pb-[0.04em]">
             <span data-hero-line className="block">
               We don&apos;t just capture.

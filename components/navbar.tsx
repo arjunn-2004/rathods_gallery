@@ -62,7 +62,7 @@ export function Navbar({ visible }: NavbarProps) {
     <>
       <header
         className={cn(
-          'fixed inset-x-0 top-0 z-40 transition-[opacity,transform] duration-700 ease-(--ease-cinematic)',
+          'fixed inset-x-0 top-0 z-40 bg-black/85 transition-[opacity,transform] duration-700 ease-(--ease-cinematic)',
           visible ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-full opacity-0',
         )}
       >

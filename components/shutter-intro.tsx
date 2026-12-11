@@ -134,8 +134,8 @@ export function ShutterIntro({ children, onComplete }: ShutterIntroProps) {
               style={{ opacity: titleOpacity, transform: `scale(${titleScale})` }}
             >
               <p className="pointer-events-none text-center font-display leading-[0.82] uppercase select-none">
-                <span className="brand-mask block text-[21vw] md:text-[19vw]">RATHOD&apos;S</span>
-                <span className="brand-mask block text-[21vw] md:text-[19vw]">GALLERY</span>
+                <span className="brand-mask block text-[min(21vw,30svh)] md:text-[min(19vw,28svh)]">RATHOD&apos;S</span>
+                <span className="brand-mask block text-[min(21vw,30svh)] md:text-[min(19vw,28svh)]">GALLERY</span>
               </p>
             </div>
 
