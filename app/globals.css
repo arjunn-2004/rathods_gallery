@@ -1,0 +1,148 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-black: #000000;
+  --color-ink: #080808;
+  --color-gold: #d4af37;
+  --color-gold-light: #f5d78e;
+  --color-gold-dark: #92702d;
+  --color-ivory: #f5f1e8;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --font-display: var(--font-anton), 'Bebas Neue', Impact, sans-serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-script: var(--font-caveat), cursive;
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: dark;
+  --background: #080808;
+  --foreground: #f5f1e8;
+  --primary: #d4af37;
+  --primary-foreground: #000000;
+  --border: rgb(245 241 232 / 0.12);
+  --ring: #f5d78e;
+  --radius: 0;
+}
+
+@layer base {
+  html {
+    background: #000;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-black font-sans text-ivory antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-light);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: #000;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-xs font-semibold tracking-[0.32em] text-gold-light uppercase;
+  }
+
+  .text-gold-metal {
+    background-image: linear-gradient(180deg, #f5d78e 0%, #d4af37 48%, #92702d 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .brand-mask {
+    background-image:
+      linear-gradient(105deg, transparent 38%, rgb(245 215 142 / 0.5) 50%, transparent 62%),
+      url('/images/portfolio/hero-cinematic.jpg');
+    background-size: 240% 100%, cover;
+    background-position: 160% 0, center;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: sheen 7s var(--ease-cinematic) infinite alternate;
+  }
+
+  .scroll-line {
+    animation: scroll-line 2.4s var(--ease-cinematic) infinite;
+  }
+}
+
+/* Subtle film grain over the whole experience. Decorative and non-interactive. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+@keyframes sheen {
+  from {
+    background-position: 160% 0, center;
+  }
+  to {
+    background-position: -60% 0, center;
+  }
+}
+
+@keyframes scroll-line {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .brand-mask {
+    animation: none;
+    background-position: 160% 0, center;
+  }
+
+  body::after {
+    display: none;
+  }
+}
