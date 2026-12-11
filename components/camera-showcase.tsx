@@ -38,8 +38,16 @@ export function CameraShowcase() {
   return (
     <div ref={rootRef} className="px-5 pt-28 md:px-12 md:pt-36">
       <div className="mx-auto max-w-6xl">
-        <h3 className="sr-only">Camera</h3>
-        <p className="eyebrow">Camera</p>
+        <div className="relative isolate">
+          <p
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-[4vw] -left-[1vw] -z-10 font-display text-[min(22vw,40svh)] leading-none text-ivory/[0.06] uppercase select-none md:text-[min(30vw,40svh)] md:text-ivory/[0.035]"
+          >
+            Equipment
+          </p>
+          <h3 className="sr-only">Camera</h3>
+          <p className="eyebrow">Camera</p>
+        </div>
         <div className="relative mt-10 aspect-[4/5] md:aspect-[16/9]">
           <CurvedPhotoGallery />
 
