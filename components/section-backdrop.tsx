@@ -1,6 +1,8 @@
+import type { ReactNode } from 'react'
+
 type SectionHeadingProps = {
   label: string
-  subtitle?: string
+  subtitle?: ReactNode
   id?: string
   as?: 'h2' | 'h3'
   className?: string

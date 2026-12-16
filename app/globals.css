@@ -255,3 +255,50 @@ body::after { display: none; }
 @media (min-width: 768px) {
   .chapter-subtitle { margin-top: 1.2rem; padding-inline: 1.1rem; }
 }
+
+/* Service titles behave like a camera viewfinder on hover, keyboard focus,
+   or touch press. The focus corners never shift the text or the row. */
+.service-row-number {
+  color: rgb(245 241 232 / .43);
+  transition: color .25s ease;
+}
+.service-row-title {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  color: rgb(245 241 232 / .68);
+  transition: color .25s ease;
+}
+.service-row-title::after {
+  --corner: .48rem;
+  --line: rgb(245 241 232 / .82);
+  content: '';
+  position: absolute;
+  inset: -.32rem -.42rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .25s ease;
+  background:
+    linear-gradient(var(--line), var(--line)) top left / var(--corner) 1px,
+    linear-gradient(var(--line), var(--line)) top left / 1px var(--corner),
+    linear-gradient(var(--line), var(--line)) top right / var(--corner) 1px,
+    linear-gradient(var(--line), var(--line)) top right / 1px var(--corner),
+    linear-gradient(var(--line), var(--line)) bottom left / var(--corner) 1px,
+    linear-gradient(var(--line), var(--line)) bottom left / 1px var(--corner),
+    linear-gradient(var(--line), var(--line)) bottom right / var(--corner) 1px,
+    linear-gradient(var(--line), var(--line)) bottom right / 1px var(--corner);
+  background-repeat: no-repeat;
+}
+.service-row:is(:hover, :focus-visible, :active) .service-row-number {
+  color: var(--color-gold);
+}
+.service-row:is(:hover, :focus-visible, :active) .service-row-title {
+  color: var(--color-ivory);
+}
+.service-row:is(:hover, :focus-visible, :active) .service-row-title::after {
+  opacity: 1;
+}
+.service-row:focus-visible {
+  /* The high-contrast viewfinder corners are the keyboard focus indicator. */
+  outline: none;
+}
