@@ -17,8 +17,8 @@ const p = (point: Point) => `${point.x.toFixed(2)} ${point.y.toFixed(2)}`
 
 /*
  * Eight individually drawn, curved iris leaves. Shared seam curves keep the
- * outside of the shutter closed. The inner tips and inset Bézier edge form a
- * rotating, petal-shaped opening; there is no circular mask or separate hole.
+ * outside of the shutter closed. The inner tips and curved edges make a
+ * sharp-pointed iris with a fixed orientation; no independent circular mask.
  */
 function bladeGeometry(cx: number, cy: number, inner: number, outer: number, i: number, turn: number) {
   function seam(index: number) {
@@ -34,14 +34,15 @@ function bladeGeometry(cx: number, cy: number, inner: number, outer: number, i: 
     }
   }
   const start = seam(i), next = seam(i + 1)
-  /* The unequal control radii give the inner edges a distinctive curved
-     shutter-blade profile, including an actual point between adjacent leaves. */
-  const inner1 = polar(cx,cy,inner * .48,next.a + turn - SWEEP * .12)
-  const inner2 = polar(cx,cy,inner * .80,start.a + turn + SWEEP * .25)
+  /* Curve outward from each sharp inner tip. Both control points are farther
+     from the center than the tips, so adjacent curves meet in a crisp point
+     instead of a rounded, petal-shaped corner. */
+  const inner1 = polar(cx,cy,inner * 1.42,next.a + turn - SWEEP * .14)
+  const inner2 = polar(cx,cy,inner * 1.14,start.a + turn + SWEEP * .40)
   return {
     path: `M ${p(start.tip)} C ${p(start.control1)} ${p(start.control2)} ${p(start.end)} A ${outer} ${outer} 0 0 1 ${p(next.end)} C ${p(next.control2)} ${p(next.control1)} ${p(next.tip)} C ${p(inner1)} ${p(inner2)} ${p(start.tip)} Z`,
-    seam: `M ${p(start.tip)} C ${p(start.control1)} ${p(start.control2)} ${p(start.end)}`,
-    edge: `M ${p(next.tip)} C ${p(inner1)} ${p(inner2)} ${p(start.tip)}`,
+    tip: start.tip,
+    openingEdge: `C ${p(inner2)} ${p(inner1)} ${p(next.tip)}`,
     angle: start.a + turn + SWEEP * .5,
   }
 }
@@ -109,13 +110,17 @@ export function ShutterIntro({ children, onComplete }: { children: ReactNode; on
   const cx = width / 2, cy = height / 2
   const diagonal = Math.hypot(cx,cy)
   const amount = progress * progress * (3 - 2 * progress)
-  const inner = diagonal * 1.75 * amount
+  const inner = diagonal * 1.22 * amount
   const outer = diagonal * 2.8
   const initialTurn = -.72
-  const turn = initialTurn + amount * 1.06
+  const turn = initialTurn
   const font = Math.min(width * .19, height * .19, 178)
   const blades = Array.from({length:BLADES},(_,i)=>bladeGeometry(cx,cy,inner,outer,i,turn))
   const closedBlades = Array.from({length:BLADES},(_,i)=>bladeGeometry(cx,cy,0,outer,i,initialTurn))
+  // The combined outline follows the actual leaves' curved edges. Paint it
+  // once to make their matte-black surfaces seamless, with no anti-aliased
+  // gaps between neighboring leaves.
+  const silhouette = `M 0 0 H ${width} V ${height} H 0 Z M ${p(blades[0].tip)} ${blades.map(blade=>blade.openingEdge).join(' ')} Z`
 
   return (
     <div id="home" ref={wrapper} className="relative" style={{ height: reduced ? '100svh' : '190svh' }}>
@@ -157,28 +162,23 @@ export function ShutterIntro({ children, onComplete }: { children: ReactNode; on
                     <path d={blade.path} />
                   </clipPath>
                 ))}
-                {blades.map((_,i)=>(
-                  <linearGradient key={i} id={`${id}-blade-${i}`} gradientUnits="userSpaceOnUse"
-                    x1={cx} y1={cy} x2={cx+Math.cos(i*SWEEP-1)*diagonal} y2={cy+Math.sin(i*SWEEP-1)*diagonal}>
-                    <stop offset="0" stopColor="#24292d"/>
-                    <stop offset=".37" stopColor="#151819"/>
-                    <stop offset=".80" stopColor="#080a0b"/>
-                    <stop offset="1" stopColor="#020303"/>
-                  </linearGradient>
-                ))}
               </defs>
+              <path d={silhouette} fill="#080808" fillRule="evenodd" />
               {/* One clipped wordmark copy per leaf, at the exact same position when closed.
                   As that leaf retreats its individual lettering fragment travels with it. */}
-              {blades.map((blade,i)=>{
-                const move = inner * 1.02
+              {progress < .001 ? (
+                <>
+                  <use href={`#${id}-letters`} fill={`url(#${id}-gold)`}/>
+                  <use href={`#${id}-letters`} fill={`url(#${id}-shine)`}/>
+                </>
+              ) : blades.map((blade,i)=>{
+                const move = inner * 1.25
                 const tx = Math.cos(blade.angle)*move
                 const ty = Math.sin(blade.angle)*move
-                const rotate = (turn-initialTurn)*180/Math.PI
                 return (
                   <g key={i}>
                     <g clipPath={`url(#${id}-clip-${i})`}>
-                      <path d={blade.path} fill={`url(#${id}-blade-${i})`}/>
-                      <g transform={`translate(${tx} ${ty}) rotate(${rotate} ${cx} ${cy})`}>
+                      <g transform={`translate(${tx} ${ty})`}>
                         <g clipPath={`url(#${id}-letter-fragment-${i})`}>
                           <use href={`#${id}-letters`} fill={`url(#${id}-gold)`}/>
                           <use href={`#${id}-letters`} fill={`url(#${id}-shine)`}/>
@@ -188,16 +188,6 @@ export function ShutterIntro({ children, onComplete }: { children: ReactNode; on
                   </g>
                 )
               })}
-              {/* These thin metallic seams follow the real contours, including through
-                  the wordmark; the background is visible only where the leaves separate. */}
-              {blades.map((blade,i)=>(
-                <g key={i} fill="none" strokeLinejoin="round">
-                  <path d={blade.seam} stroke="#010203" strokeWidth="2.5" />
-                  <path d={blade.seam} stroke="#657078" strokeOpacity=".22" strokeWidth=".7" />
-                  <path d={blade.edge} stroke="#080909" strokeWidth="1.8" />
-                  <path d={blade.edge} stroke="#a18b56" strokeOpacity=".28" strokeWidth=".65" />
-                </g>
-              ))}
             </svg>
             <button type="button" onClick={skip} className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-40 focus:bg-black focus:px-4 focus:py-3 focus:text-gold-light">
               Skip intro
