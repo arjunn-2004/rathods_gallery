@@ -29,7 +29,7 @@ export function LensCarousel() {
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
     dragStartX.current = event.clientX
-    event.currentTarget.setPointerCapture(event.pointerId)
+    if (event.target === event.currentTarget) event.currentTarget.setPointerCapture(event.pointerId)
   }
 
   const handlePointerUp = (event: PointerEvent<HTMLDivElement>) => {
@@ -62,7 +62,7 @@ export function LensCarousel() {
             </h3>
           </div>
           <p className="max-w-xs text-sm leading-relaxed text-ivory/55">
-            Swipe, drag or use the arrow keys to move between lenses.
+            Drag the center lens to rotate it. Swipe the surrounding carousel or use the arrows to switch lenses.
           </p>
         </div>
 
@@ -75,7 +75,7 @@ export function LensCarousel() {
           onPointerDown={handlePointerDown}
           onPointerUp={handlePointerUp}
           onPointerCancel={() => (dragStartX.current = null)}
-          className="relative mt-8 h-[min(72vw,390px)] touch-pan-y overflow-hidden outline-none select-none focus-visible:outline-offset-[-4px] md:h-[420px]"
+          className="relative mt-8 h-[min(82vw,430px)] touch-pan-y overflow-hidden outline-none select-none focus-visible:outline-offset-[-4px] md:h-[450px]"
         >
           {LENSES.map((item, index) => {
             const offset = signedOffset(index, active, count)
@@ -87,7 +87,7 @@ export function LensCarousel() {
                 aria-roledescription="slide"
                 aria-label={`${index + 1} of ${count}: ${item.name}`}
                 aria-hidden={!isActive}
-                className="absolute top-1/2 left-1/2 size-[min(62vw,400px)] transition-[translate,scale,opacity] duration-[420ms] ease-(--ease-cinematic)"
+                className="absolute top-1/2 left-1/2 size-[min(68vw,420px)] transition-[translate,scale,opacity] duration-[420ms] ease-(--ease-cinematic)"
                 style={{
                   translate: `calc(-50% + ${offset * 115}%) -50%`,
                   scale: isActive ? 1 : 0.7,
@@ -97,6 +97,7 @@ export function LensCarousel() {
               >
                 {isActive ? (
                   <EquipmentViewer
+                    key={item.id}
                     model={item.model}
                     image={item.image}
                     alt={item.alt}

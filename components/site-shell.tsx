@@ -20,7 +20,7 @@ export function SiteShell() {
 
   return (
     <>
-      <Navbar visible />
+      <Navbar visible={introComplete} />
       <main>
         <ShutterIntro onComplete={handleIntroComplete}>
           <Hero ready={introComplete} />
@@ -39,7 +39,7 @@ export function SiteShell() {
         <Contact />
       </main>
       <Footer />
-      <WhatsAppButton />
+      {introComplete && <WhatsAppButton />}
     </>
   )
 }

@@ -1,7 +1,7 @@
 /*
  * Equipment showcase data.
- * `model` points to an optional GLB in public/models/. When the file is missing,
- * the viewer falls back to `image` and disables 360° rotation.
+ * `model` points to an original illustrative GLB in public/models/.
+ * The viewer falls back to the supplied still if interactive rendering is unavailable.
  */
 
 export type EquipmentItem = {
@@ -18,7 +18,7 @@ export const CAMERA: EquipmentItem = {
   name: 'Sony M3 (α7 III)',
   model: '/models/sony-m3.glb',
   image: '/images/equipment/sony-alpha-a7iii.jpg',
-  alt: 'Full-frame mirrorless camera body on a black studio background',
+  alt: 'Sony α7 III-style full-frame mirrorless camera',
 }
 
 export const LENSES: EquipmentItem[] = [
@@ -53,6 +53,6 @@ export const GIMBAL: EquipmentItem = {
   name: 'RS 3 Mini',
   model: '/models/rs3-mini.glb',
   image: '/images/equipment/rs3-mini.jpg',
-  alt: 'Compact three-axis camera gimbal stabilizer on a black background',
+  alt: 'RS 3 Mini-style three-axis camera gimbal stabilizer',
 }
 

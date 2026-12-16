@@ -24,7 +24,7 @@ export function CameraShowcase() {
             ))}
           </div>
           <div className="relative mx-auto grid min-w-0 items-center gap-2 px-5 pb-7 sm:grid-cols-[1.25fr_.75fr] sm:gap-4 sm:px-12">
-            <div className="relative aspect-[4/3] min-w-0">
+            <div className="relative aspect-[4/3] min-h-[275px] min-w-0">
               <EquipmentViewer model={CAMERA.model} image={CAMERA.image} alt={CAMERA.alt} sizes="(min-width: 768px) 560px, 90vw" />
             </div>
             <div className="relative text-center sm:text-left">
@@ -33,7 +33,7 @@ export function CameraShowcase() {
             </div>
           </div>
         </div>
-        <p className="mt-3 text-center text-xs text-ivory/50">Illustrative equipment and sample photography.</p>
+        <p className="mt-3 text-center text-xs text-ivory/50">Interactive equipment models are illustrative approximations. Photography shown is sample imagery.</p>
       </div>
     </div>
   )

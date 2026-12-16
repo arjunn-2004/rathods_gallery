@@ -193,3 +193,15 @@ body::after { display: none; }
 .gimbal-product img {
   mask-image: radial-gradient(ellipse 43% 56% at center, #000 66%, transparent 100%);
 }
+
+.shutter-wordmark {
+  background: linear-gradient(158deg, #fff1ce 2%, #d7b76d 31%, #b98b42 56%, #f2d594 78%, #8d692f 100%);
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  filter: drop-shadow(0 2px 14px rgba(0,0,0,.7));
+  user-select: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shutter-wordmark { filter: none; }
+}
