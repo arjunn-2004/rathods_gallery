@@ -1,6 +1,9 @@
+import type { WorkCategory } from './portfolio'
+
 export type Service = {
   id: string
   number: string
+  category: Exclude<WorkCategory, 'all'>
   title: string
   description: string
   image: string
@@ -11,6 +14,7 @@ export const SERVICES: Service[] = [
   {
     id: 'photography',
     number: '01',
+    category: 'photography',
     title: 'Photography',
     description: 'Editorial and portrait photography shaped by light, composition and honest emotion.',
     image: '/images/portfolio/portrait-01.jpg',
@@ -19,6 +23,7 @@ export const SERVICES: Service[] = [
   {
     id: 'videography',
     number: '02',
+    category: 'videography',
     title: 'Videography',
     description: 'Cinematic films that carry the movement, sound and atmosphere of the day.',
     image: '/images/portfolio/hero-cinematic.jpg',
@@ -27,6 +32,7 @@ export const SERVICES: Service[] = [
   {
     id: 'wedding-shoots',
     number: '03',
+    category: 'weddings',
     title: 'Wedding Shoots',
     description: 'Quiet, unposed coverage of vows, rituals and celebrations, from first look to last dance.',
     image: '/images/portfolio/wedding-01.jpg',
@@ -35,6 +41,7 @@ export const SERVICES: Service[] = [
   {
     id: 'instagram-reels',
     number: '04',
+    category: 'reels',
     title: 'Instagram Reels',
     description: 'Vertical short-form films designed for the feed, edited for pace and mood.',
     image: '/images/portfolio/reel-02-poster.jpg',
@@ -43,9 +50,11 @@ export const SERVICES: Service[] = [
   {
     id: 'event-coverage',
     number: '05',
+    category: 'events',
     title: 'Event Coverage',
     description: 'Discreet, dependable documentation of events, performances and gatherings as they unfold.',
     image: '/images/portfolio/event-01.jpg',
     alt: 'Silhouetted crowd facing a glowing stage with amber light beams',
   },
 ]
+
