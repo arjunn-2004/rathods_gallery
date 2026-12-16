@@ -53,7 +53,7 @@ export function LensCarousel() {
   }
 
   return (
-    <div className="section-pad bg-ink">
+    <div className="section-pad bg-black">
       <div className="section-inner">
         <div className="section-title-wrap flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionBackdrop label="LENSES" />
@@ -64,7 +64,7 @@ export function LensCarousel() {
             </h3>
           </div>
           <p className="max-w-xs text-sm leading-relaxed text-ivory/55">
-            Drag the center lens to rotate it. Swipe the surrounding carousel or use the arrows to switch lenses.
+            Drag the lens to rotate. Swipe or use the arrows to switch.
           </p>
         </div>
 
@@ -93,7 +93,7 @@ export function LensCarousel() {
                 style={{
                   translate: `calc(-50% + ${offset * 115}%) -50%`,
                   scale: isActive ? 1 : 0.7,
-                  opacity: isActive ? 1 : Math.abs(offset) === 1 ? 0.3 : 0,
+                  opacity: isActive ? 1 : Math.abs(offset) === 1 ? 0.45 : 0,
                   zIndex: isActive ? 2 : 1,
                 }}
               >
@@ -130,7 +130,7 @@ export function LensCarousel() {
             type="button"
             onClick={() => step(-1)}
             aria-label="Previous lens"
-            className="inline-flex size-12 items-center justify-center border border-ivory/20 text-ivory hover:border-gold-light hover:text-gold-light"
+            className="inline-flex size-12 items-center justify-center text-ivory hover:text-gold-light"
           >
             <ChevronLeft aria-hidden="true" className="size-5" />
           </button>
@@ -159,7 +159,7 @@ export function LensCarousel() {
             type="button"
             onClick={() => step(1)}
             aria-label="Next lens"
-            className="inline-flex size-12 items-center justify-center border border-ivory/20 text-ivory hover:border-gold-light hover:text-gold-light"
+            className="inline-flex size-12 items-center justify-center text-ivory hover:text-gold-light"
           >
             <ChevronRight aria-hidden="true" className="size-5" />
           </button>

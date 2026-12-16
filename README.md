@@ -47,17 +47,17 @@ Use web-sized files: stills around 2000 px on the long edge as JPEG or WebP, and
 
 ## 360° equipment models
 
-The five interactive GLB models in `public/models/` are original illustrative approximations of the equipment, generated using Blender from `scripts/generate-equipment-models.py`. They are not official CAD models or exact replicas. They include front, back, and side geometry:
+The five interactive GLB models in `public/models/` are original detailed visual approximations of the equipment, generated using Blender from `scripts/generate-equipment-models.py`. They are not official CAD models or exact replicas. Their gzip-compressed files are loaded directly by the 3D viewer and include engraved markings, optical surfaces, controls, mechanical features and front, back, and side geometry:
 
-- `public/models/sony-m3.glb`
-- `public/models/sony-35mm.glb`
-- `public/models/sony-50mm.glb`
-- `public/models/sony-85mm.glb`
-- `public/models/rs3-mini.glb`
+- `public/models/sony-m3.glb.gz`
+- `public/models/sony-35mm.glb.gz`
+- `public/models/sony-50mm.glb.gz`
+- `public/models/sony-85mm.glb.gz`
+- `public/models/rs3-mini.glb.gz`
 
-The viewer automatically rotates when visible and lets visitors drag to inspect all sides, pause/resume, and rotate with buttons or arrow keys. Touch vertical motion still scrolls the page. Reduced-motion preferences disable initial autoplay. If 3D rendering is unavailable, the existing photo remains visible. Replace these GLBs with licensed, accurate equipment models at the same paths whenever available.
+The viewer automatically rotates when visible and lets visitors drag to inspect all sides, pause/resume, and rotate with buttons or arrow keys. Touch vertical motion still scrolls the page. Reduced-motion preferences disable initial autoplay. If 3D rendering is unavailable, transparent studio previews rendered from the models by `scripts/render-equipment-previews.py` remain visible. Replace these approximations with licensed, accurate equipment models at the same paths whenever available.
 
-Asset sources: the sample photographs, portraits and videos in this repository were generated for layout testing and are placeholders, not client work. The equipment images are generated stand-ins. Replace them with photographs of your own equipment before launch.
+Asset sources: the sample photographs, portraits and videos in this repository were generated for layout testing and are placeholders, not client work. The equipment previews are renders of our own visual approximations, not photographs of the owner’s actual equipment.
 
 ## Structure
 

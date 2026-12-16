@@ -109,7 +109,7 @@ export function EquipmentViewer({ model, image, alt, sizes, priority = false, cl
     }
   }
 
-  const iconButton = 'grid size-10 shrink-0 place-items-center rounded-full text-ivory/85 transition-colors hover:bg-gold-light/15 hover:text-gold-light focus-visible:outline-offset-[-2px]'
+  const iconButton = 'grid size-10 shrink-0 place-items-center text-ivory/75 transition-colors hover:text-gold-light focus-visible:outline-offset-[-2px]'
   return (
     <div ref={root} className={cn('relative h-full w-full',className)}>
       <div
@@ -130,7 +130,7 @@ export function EquipmentViewer({ model, image, alt, sizes, priority = false, cl
         )}
       </div>
       {ready && (
-        <div onPointerDown={event=>event.stopPropagation()} onPointerUp={event=>event.stopPropagation()} onKeyDown={event=>event.stopPropagation()} className="absolute bottom-1 left-1/2 z-20 flex -translate-x-1/2 items-center gap-0 rounded-full border border-gold-light/25 bg-black/85 px-1 text-xs backdrop-blur-sm">
+        <div onPointerDown={event=>event.stopPropagation()} onPointerUp={event=>event.stopPropagation()} onKeyDown={event=>event.stopPropagation()} className="absolute bottom-1 left-1/2 z-20 flex -translate-x-1/2 items-center gap-0 px-1 text-xs">
           <button type="button" onClick={()=>rotate(-Math.PI/4)} className={iconButton} aria-label="Rotate equipment left"><RotateCcw className="size-4" aria-hidden="true" /></button>
           <button type="button" onClick={toggleSpin} className={iconButton} aria-label={spinning?'Pause automatic rotation':'Play automatic rotation'}>{spinning?<Pause className="size-4" aria-hidden="true" />:<Play className="size-4" aria-hidden="true" />}</button>
           <button type="button" onClick={()=>rotate(Math.PI/4)} className={iconButton} aria-label="Rotate equipment right"><RotateCw className="size-4" aria-hidden="true" /></button>

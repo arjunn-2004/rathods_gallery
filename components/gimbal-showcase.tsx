@@ -17,10 +17,10 @@ export function GimbalShowcase() {
   }, { scope: sectionRef, dependencies: [reduced], revertOnUpdate: true })
   return (
     <div ref={sectionRef} aria-labelledby="gimbal-heading" className="section-pad bg-black pt-0">
-      <div className="section-inner relative isolate flex min-h-[360px] flex-col items-center justify-center overflow-hidden border border-ivory/10 px-4 py-9 sm:min-h-[540px]">
+      <div className="section-inner relative isolate flex min-h-[360px] flex-col items-center justify-center overflow-hidden px-0 py-9 sm:min-h-[540px]">
         <h3 id="gimbal-heading" className="eyebrow relative z-10">Stabilizer</h3>
         <p ref={titleRef} aria-hidden="true" className="pointer-events-none absolute top-1/2 left-0 z-0 w-full -translate-y-1/2 text-center font-display text-[clamp(3.6rem,15.5vw,13rem)] leading-none whitespace-nowrap uppercase text-gold-metal opacity-80 select-none">RS 3 MINI</p>
-        <div className="relative z-10 h-[clamp(330px,53vw,620px)] w-[min(100%,760px)] gimbal-product">
+        <div className="relative z-10 h-[clamp(380px,58vw,700px)] w-[min(100%,850px)]">
           <EquipmentViewer model={GIMBAL.model} image={GIMBAL.image} alt={GIMBAL.alt} sizes="(min-width: 768px) 680px, 94vw" />
         </div>
         <p className="relative z-10 text-sm font-medium text-ivory/80">DJI RS 3 Mini</p>
