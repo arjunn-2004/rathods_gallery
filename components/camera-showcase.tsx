@@ -2,16 +2,14 @@
 
 import { CAMERA } from '@/lib/equipment'
 import { EquipmentViewer } from './equipment-viewer'
-import { SectionBackdrop } from './section-backdrop'
+import { SectionHeading } from './section-backdrop'
 
 export function CameraShowcase() {
   return (
     <div className="section-pad pb-0">
       <div className="section-inner">
-        <header className="section-title-wrap flex flex-col justify-center pb-6">
-          <SectionBackdrop label="EQUIPMENT" />
-          <p className="eyebrow mb-4">Behind the frame</p>
-          <h3 className="section-heading">The <span className="text-gold-metal">gear.</span></h3>
+        <header className="pb-6">
+          <SectionHeading label="Equipment" subtitle="The gear." id="equipment-heading" />
         </header>
         <div className="relative mx-auto grid max-w-6xl min-w-0 items-center gap-4 pt-6 sm:grid-cols-[1.45fr_.55fr] sm:gap-3">
           <div className="relative mx-auto aspect-[5/4] min-h-[260px] w-full max-w-[780px] min-w-0 sm:aspect-[4/3]">

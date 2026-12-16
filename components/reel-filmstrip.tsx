@@ -1,5 +1,6 @@
 import type { WorkItem } from '@/lib/portfolio'
 import { WorkTile } from './work-tile'
+import { SectionHeading } from './section-backdrop'
 
 type ReelFilmstripProps = {
   items: WorkItem[]
@@ -9,9 +10,9 @@ type ReelFilmstripProps = {
 export function ReelFilmstrip({ items, onOpen }: ReelFilmstripProps) {
   return (
     <div className="mt-16">
-      <div className="flex items-end justify-between gap-6">
-        <h3 className="font-display text-4xl leading-none text-ivory uppercase md:text-5xl">Reels</h3>
-        <p className="hidden text-xs tracking-[0.25em] text-ivory/50 uppercase md:block">Swipe to browse · 9:16</p>
+      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <SectionHeading label="Reels" subtitle="Made for the vertical frame." as="h3" className="max-w-2xl flex-1" />
+        <p className="text-xs tracking-[0.15em] text-ivory/50 uppercase">Swipe to browse · 9:16</p>
       </div>
       <ul
         aria-label="Instagram reels"

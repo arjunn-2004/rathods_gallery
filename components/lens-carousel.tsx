@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { LENSES } from '@/lib/equipment'
 import { cn } from '@/lib/utils'
 import { EquipmentViewer } from './equipment-viewer'
-import { SectionBackdrop } from './section-backdrop'
+import { SectionHeading } from './section-backdrop'
 
 const SWIPE_THRESHOLD_PX = 45
 
@@ -55,14 +55,8 @@ export function LensCarousel() {
   return (
     <div className="section-pad bg-black">
       <div className="section-inner">
-        <div className="section-title-wrap flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <SectionBackdrop label="LENSES" />
-          <div>
-            <p className="eyebrow">Lenses</p>
-            <h3 className="section-heading mt-4">
-              Three <span className="text-gold-metal">focal lengths.</span>
-            </h3>
-          </div>
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <SectionHeading label="Lenses" subtitle="Three focal lengths." as="h3" className="flex-1" />
           <p className="max-w-xs text-sm leading-relaxed text-ivory/55">
             Drag the lens to rotate. Swipe or use the arrows to switch.
           </p>

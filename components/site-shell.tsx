@@ -28,9 +28,6 @@ export function SiteShell() {
         <PortfolioGallery />
         <Services />
         <section id="equipment" aria-labelledby="equipment-heading" className="bg-black">
-          <h2 id="equipment-heading" className="sr-only">
-            Equipment
-          </h2>
           <CameraShowcase />
           <LensCarousel />
           <GimbalShowcase />

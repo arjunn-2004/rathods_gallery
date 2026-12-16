@@ -206,37 +206,54 @@ body::after { display: none; }
   .shutter-wordmark { filter: none; }
 }
 
-/* Magazine-style chapter lettering: the semantic headings remain above it,
-   while the watermark stays confined to the heading area on every device. */
-.section-title-wrap {
-  position: relative;
-  isolation: isolate;
-  min-height: 8rem;
-}
-.section-backdrop {
-  position: absolute;
-  inset: -2rem 0 -.1rem;
-  z-index: -1;
+/* Layered chapter headings: a large muted word, its matching gold title
+   on the same baseline, and a separate handwritten subtitle below. */
+.chapter-heading {
   container-type: inline-size;
-  overflow: hidden;
+  width: 100%;
+}
+.chapter-stack {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  isolation: isolate;
+}
+.chapter-backdrop,
+.chapter-name {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: .96;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+.chapter-backdrop {
+  font-size: clamp(2.8rem, var(--chapter-bg-size), 14rem);
+  color: rgb(245 241 232 / .095);
   pointer-events: none;
   user-select: none;
 }
-.section-backdrop > span {
-  position: absolute;
-  left: -.025em;
-  top: 50%;
-  transform: translateY(-50%);
-  font-family: var(--font-display);
-  font-size: clamp(4rem, var(--section-backdrop-size), 28rem);
-  font-weight: 400;
-  line-height: .86;
-  letter-spacing: -.025em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: rgb(245 241 232 / .048);
+.chapter-name {
+  z-index: 1;
+  padding-left: .04em;
+  font-size: clamp(1.85rem, calc(var(--chapter-bg-size) * .54), 7.4rem);
+  background: linear-gradient(165deg, #f6d98d 5%, #d4af37 72%, #c09a35 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  width: fit-content;
+}
+.chapter-subtitle {
+  margin: .35rem 0 0;
+  font-family: var(--font-script);
+  font-size: clamp(1.8rem, 5.1cqw, 3.5rem);
+  line-height: 1.08;
+  font-weight: 600;
+  color: var(--color-gold-light);
 }
 @media (min-width: 768px) {
-  .section-title-wrap { min-height: 10rem; }
-  .section-backdrop { inset: -3rem 0 -.2rem; }
+  .chapter-subtitle { margin-top: .55rem; }
 }
