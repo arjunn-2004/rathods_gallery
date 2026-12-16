@@ -37,8 +37,8 @@ function bladeGeometry(cx: number, cy: number, inner: number, outer: number, i: 
   /* Curve outward from each sharp inner tip. Both control points are farther
      from the center than the tips, so adjacent curves meet in a crisp point
      instead of a rounded, petal-shaped corner. */
-  const inner1 = polar(cx,cy,inner * 1.42,next.a + turn - SWEEP * .14)
-  const inner2 = polar(cx,cy,inner * 1.14,start.a + turn + SWEEP * .40)
+  const inner1 = polar(cx,cy,inner * 1.21,next.a + turn - SWEEP * .34)
+  const inner2 = polar(cx,cy,inner * 1.18,start.a + turn + SWEEP * .34)
   return {
     path: `M ${p(start.tip)} C ${p(start.control1)} ${p(start.control2)} ${p(start.end)} A ${outer} ${outer} 0 0 1 ${p(next.end)} C ${p(next.control2)} ${p(next.control1)} ${p(next.tip)} C ${p(inner1)} ${p(inner2)} ${p(start.tip)} Z`,
     tip: start.tip,
