@@ -7,7 +7,6 @@ import { SERVICES } from '@/lib/services'
 import { SITE } from '@/lib/site'
 import { WORK_ITEMS } from '@/lib/portfolio'
 import { buildWhatsAppUrl } from '@/lib/whatsapp'
-import { ServiceLinks } from '@/components/services'
 import { ServiceGallery } from '@/components/service-gallery'
 import { WhatsAppButton } from '@/components/whatsapp-button'
 
@@ -84,12 +83,6 @@ export default async function ServicePage({ params }: ServicePageProps) {
             </div>
           </section>
         )}
-        <section aria-labelledby="other-services-heading" className="section-pad bg-ink">
-          <div className="section-inner">
-            <h2 id="other-services-heading" className="section-heading mb-7">Explore other services</h2>
-            <ServiceLinks services={SERVICES.filter(item => item.id !== slug)} />
-          </div>
-        </section>
       </main>
       <footer className="border-t border-ivory/15 bg-black px-6 pt-8 pb-24 sm:px-10 lg:px-16">
         <div className="section-inner flex flex-wrap items-baseline justify-between gap-4 text-xs text-ivory/60">
