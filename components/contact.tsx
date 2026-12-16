@@ -5,6 +5,7 @@ import { SERVICES } from '@/lib/services'
 import { SITE } from '@/lib/site'
 import { BOOKING_MESSAGE, buildEnquiryMessage, buildWhatsAppUrl, type EnquiryDetails } from '@/lib/whatsapp'
 import { MagneticLink } from './magnetic-link'
+import { SectionBackdrop } from './section-backdrop'
 
 const EMPTY_ENQUIRY: EnquiryDetails = {
   name: '',
@@ -43,13 +44,17 @@ export function Contact() {
       className="section-pad bg-black"
     >
       <div className="section-inner">
+        <header className="section-title-wrap">
+        <SectionBackdrop label="CONTACT" />
+        <p className="eyebrow mb-4">Contact</p>
         <h2
           id="contact-heading"
           className="section-heading max-w-4xl"
         >
           <span className="block text-ivory">Let&apos;s create</span>
-          <span className="text-gold-light block">something timeless.</span>
+          <span className="text-gold-metal block">something timeless.</span>
         </h2>
+        </header>
 
         <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-x-10">
           <div className="flex flex-col gap-10 lg:col-span-4">

@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { SERVICES } from '@/lib/services'
 import { cn } from '@/lib/utils'
+import { SectionBackdrop } from './section-backdrop'
 
 export function Services() {
   const [activeIndex, setActiveIndex] = useState(0)
@@ -12,9 +13,10 @@ export function Services() {
   return (
     <section id="services" aria-labelledby="services-heading" className="section-pad bg-ink">
       <div className="section-inner">
-        <header className="mb-8 border-b border-ivory/15 pb-7">
+        <header className="section-title-wrap mb-8 flex flex-col justify-center border-b border-ivory/15 pb-7">
+          <SectionBackdrop label="SERVICES" />
           <p className="eyebrow mb-4">Services</p>
-          <h2 id="services-heading" className="section-heading">What we <span className="text-gold-light">capture.</span></h2>
+          <h2 id="services-heading" className="section-heading">What we <span className="text-gold-metal">capture.</span></h2>
         </header>
         <div className="grid items-start gap-8 lg:grid-cols-[1.15fr_.85fr] lg:gap-12">
           <div className="divide-y divide-ivory/15">

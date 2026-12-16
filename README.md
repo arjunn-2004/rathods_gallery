@@ -70,7 +70,7 @@ hooks/          reduced-motion detection
 
 ## Motion and accessibility
 
-- The circular opening aperture is scroll-linked with no visible opening instruction. A keyboard-focusable skip control and reduced-motion bypass are included.
+- The full-screen opening uses eight curved, individually clipped iris blades. On scroll the blade contours and their attached, shining wordmark fragments move together; the reveal is shaped by the blades themselves, not a circular mask. No visible opening instruction is shown. A keyboard-focusable skip control and reduced-motion bypass are included.
 - Lenis smooth scrolling is disabled when `prefers-reduced-motion` is set.
 - Video previews only play while on screen, and reduced-motion visitors see poster frames instead.
 - Lightboxes use native `<dialog>` elements with keyboard navigation and focus return.

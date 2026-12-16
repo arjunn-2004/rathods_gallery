@@ -2,10 +2,11 @@
 
 import { type ReactNode, useCallback, useId, useRef, useState, useEffect } from 'react'
 import { useGSAP } from '@gsap/react'
-import { gsap, ScrollTrigger } from '@/lib/gsap'
+import { gsap } from '@/lib/gsap'
 import { useReducedMotion } from '@/hooks/use-reduced-motion'
 
 const BLADES = 8
+const SWEEP = Math.PI * 2 / BLADES
 const DEFAULT_SIZE = { width: 1600, height: 900 }
 type Point = { x: number; y: number }
 
@@ -14,18 +15,35 @@ function polar(cx: number, cy: number, r: number, a: number): Point {
 }
 const p = (point: Point) => `${point.x.toFixed(2)} ${point.y.toFixed(2)}`
 
-/* Curved overlapping iris blades. Their outer ends are anchored beyond the lens
-   housing while their inner edges follow a genuinely circular aperture. */
-function bladePath(cx: number, cy: number, inner: number, outer: number, angle: number, turn: number) {
-  const sweep = Math.PI * 2 / BLADES
-  const a = angle + turn
-  const start = polar(cx, cy, inner, a)
-  const end = polar(cx, cy, inner, a + sweep)
-  const farEnd = polar(cx, cy, outer, angle + sweep + .92)
-  const farStart = polar(cx, cy, outer, angle + .92)
-  const mid = polar(cx, cy, (inner + outer) * .52, a + sweep + .52)
-  const other = polar(cx, cy, (inner + outer) * .52, a + .52)
-  return `M ${p(start)} A ${inner} ${inner} 0 0 1 ${p(end)} Q ${p(mid)} ${p(farEnd)} A ${outer} ${outer} 0 0 0 ${p(farStart)} Q ${p(other)} ${p(start)} Z`
+/*
+ * Eight individually drawn, curved iris leaves. Shared seam curves keep the
+ * outside of the shutter closed. The inner tips and inset Bézier edge form a
+ * rotating, petal-shaped opening; there is no circular mask or separate hole.
+ */
+function bladeGeometry(cx: number, cy: number, inner: number, outer: number, i: number, turn: number) {
+  function seam(index: number) {
+    const a = index * SWEEP - Math.PI / 2
+    const r1 = inner + (outer - inner) * .27
+    const r2 = inner + (outer - inner) * .66
+    return {
+      tip: polar(cx,cy,inner,a + turn),
+      control1: polar(cx,cy,r1,a + turn - .32),
+      control2: polar(cx,cy,r2,a + .10),
+      end: polar(cx,cy,outer,a + .53),
+      a,
+    }
+  }
+  const start = seam(i), next = seam(i + 1)
+  /* The unequal control radii give the inner edges a distinctive curved
+     shutter-blade profile, including an actual point between adjacent leaves. */
+  const inner1 = polar(cx,cy,inner * .48,next.a + turn - SWEEP * .12)
+  const inner2 = polar(cx,cy,inner * .80,start.a + turn + SWEEP * .25)
+  return {
+    path: `M ${p(start.tip)} C ${p(start.control1)} ${p(start.control2)} ${p(start.end)} A ${outer} ${outer} 0 0 1 ${p(next.end)} C ${p(next.control2)} ${p(next.control1)} ${p(next.tip)} C ${p(inner1)} ${p(inner2)} ${p(start.tip)} Z`,
+    seam: `M ${p(start.tip)} C ${p(start.control1)} ${p(start.control2)} ${p(start.end)}`,
+    edge: `M ${p(next.tip)} C ${p(inner1)} ${p(inner2)} ${p(start.tip)}`,
+    angle: start.a + turn + SWEEP * .5,
+  }
 }
 
 export function ShutterIntro({ children, onComplete }: { children: ReactNode; onComplete: () => void }) {
@@ -44,9 +62,7 @@ export function ShutterIntro({ children, onComplete }: { children: ReactNode; on
     onComplete()
   }, [onComplete])
 
-  useEffect(() => {
-    if (reduced) complete()
-  }, [reduced, complete])
+  useEffect(() => { if (reduced) complete() }, [reduced, complete])
 
   useEffect(() => {
     const el = stage.current
@@ -68,15 +84,15 @@ export function ShutterIntro({ children, onComplete }: { children: ReactNode; on
       onUpdate: () => {
         if (completed.current) return
         setProgress(driver.progress)
-        if (driver.progress >= .995) complete()
+        if (driver.progress >= .997) complete()
       },
       scrollTrigger: {
         trigger: wrapper.current, start: 'top top', end: 'bottom bottom',
-        scrub: .18,
+        scrub: .24,
         onLeave: () => complete(),
       },
     })
-    if ((animation.scrollTrigger?.progress ?? 0) >= .995) complete()
+    if ((animation.scrollTrigger?.progress ?? 0) >= .997) complete()
   }, { scope: wrapper, dependencies: [reduced, complete], revertOnUpdate: true })
 
   function skip() {
@@ -90,89 +106,99 @@ export function ShutterIntro({ children, onComplete }: { children: ReactNode; on
 
   const show = !done && !reduced
   const { width, height } = size
-  const cx = width / 2
-  const cy = height / 2
-  const diagonal = Math.hypot(cx, cy)
-  // Gentle acceleration at the start, then the iris expands beyond all corners.
+  const cx = width / 2, cy = height / 2
+  const diagonal = Math.hypot(cx,cy)
   const amount = progress * progress * (3 - 2 * progress)
-  const hole = Math.max(.01, diagonal * amount * 1.08)
-  const diameterPercent = Math.min(101, amount * 108)
-  const outer = diagonal * 1.24
-  const ringRadius = Math.min(width, height) * .43
-  const turn = .38 - amount * .70
+  const inner = diagonal * 1.75 * amount
+  const outer = diagonal * 2.8
+  const initialTurn = -.72
+  const turn = initialTurn + amount * 1.06
+  const font = Math.min(width * .19, height * .19, 178)
+  const blades = Array.from({length:BLADES},(_,i)=>bladeGeometry(cx,cy,inner,outer,i,turn))
+  const closedBlades = Array.from({length:BLADES},(_,i)=>bladeGeometry(cx,cy,0,outer,i,initialTurn))
 
   return (
-    <div id="home" ref={wrapper} className="relative" style={{ height: reduced ? '100svh' : '175svh' }}>
-      <div ref={stage} className="sticky top-0 h-svh min-h-[420px] w-full overflow-hidden">
+    <div id="home" ref={wrapper} className="relative" style={{ height: reduced ? '100svh' : '190svh' }}>
+      <div ref={stage} className="sticky top-0 h-svh w-full overflow-hidden">
         <div className="h-full" inert={show}>{children}</div>
 
         {show && (
           <>
-            <div
-              className="absolute inset-0 z-30 overflow-hidden bg-[#030404]"
-              aria-hidden="true"
-              style={{
-                maskImage: `radial-gradient(circle farthest-corner at center, transparent ${diameterPercent}%, black ${diameterPercent + .08}%)`,
-                WebkitMaskImage: `radial-gradient(circle farthest-corner at center, transparent ${diameterPercent}%, black ${diameterPercent + .08}%)`,
-              }}
-            >
-              <svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" className="absolute inset-0 size-full">
-                <defs>
-                  <radialGradient id={`${id}-housing`}>
-                    <stop offset="0" stopColor="#171b1c" />
-                    <stop offset=".67" stopColor="#141719" />
-                    <stop offset=".85" stopColor="#08090a" />
-                    <stop offset="1" stopColor="#020303" />
-                  </radialGradient>
-                  <radialGradient id={`${id}-vignette`}>
-                    <stop offset=".35" stopColor="#000" stopOpacity="0"/>
-                    <stop offset="1" stopColor="#000" stopOpacity=".84"/>
-                  </radialGradient>
-                  <linearGradient id={`${id}-edge`} x1="0" y1="0" x2="1" y2="1">
-                    <stop stopColor="#685a42" stopOpacity=".7"/>
-                    <stop offset=".45" stopColor="#252a2a" stopOpacity=".75"/>
-                    <stop offset="1" stopColor="#07090a"/>
-                  </linearGradient>
-                  {Array.from({length: BLADES}, (_,i) => (
-                    <linearGradient key={i} id={`${id}-blade-${i}`} gradientTransform={`rotate(${i * 45 + 24},.5,.5)`}>
-                      <stop offset="0" stopColor="#0a0c0e" />
-                      <stop offset=".45" stopColor="#252a2d" />
-                      <stop offset=".52" stopColor="#15191a" />
-                      <stop offset="1" stopColor="#080a0b" />
-                    </linearGradient>
-                  ))}
-                </defs>
-                <rect width={width} height={height} fill={`url(#${id}-housing)`} />
-                {Array.from({ length: BLADES }, (_, i) => (
-                  <path key={i}
-                    d={bladePath(cx,cy,hole,outer,i * Math.PI * 2 / BLADES - Math.PI/2,turn)}
-                    fill={`url(#${id}-blade-${i})`}
-                    stroke="#050607" strokeWidth="2.5" strokeLinejoin="round" />
-                ))}
-                <g opacity={Math.max(0,1 - progress * 1.3)} fill="none" pointerEvents="none">
-                  <circle cx={cx} cy={cy} r={ringRadius} stroke={`url(#${id}-edge)`} strokeWidth="2"/>
-                  <circle cx={cx} cy={cy} r={ringRadius + 8} stroke="#655236" strokeOpacity=".34" strokeWidth=".8"/>
-                  <circle cx={cx} cy={cy} r={ringRadius + 16} stroke="#08090a" strokeWidth="7"/>
-                  <circle cx={cx} cy={cy} r={ringRadius + 23} stroke="#6b634e" strokeOpacity=".22" strokeWidth=".7"/>
-                  {Array.from({length:72},(_,i) => {
-                    const a = i * Math.PI/36
-                    const inner = polar(cx,cy,ringRadius + (i % 6 === 0 ? 26 : 29),a)
-                    const end = polar(cx,cy,ringRadius + 34,a)
-                    return <line key={i} x1={inner.x} y1={inner.y} x2={end.x} y2={end.y} stroke="#baa782" strokeOpacity={i % 6 === 0 ? .30 : .14} strokeWidth=".9"/>
-                  })}
+            <svg className="absolute inset-0 z-30 size-full select-none" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" aria-hidden="true" data-shutter-progress={progress.toFixed(3)}>
+              <defs>
+                <linearGradient id={`${id}-gold`} x1="10%" y1="0%" x2="95%" y2="100%">
+                  <stop offset="0%" stopColor="#fff1ca" />
+                  <stop offset="32%" stopColor="#d9b867" />
+                  <stop offset="63%" stopColor="#a77b31" />
+                  <stop offset="83%" stopColor="#ebcd82" />
+                  <stop offset="100%" stopColor="#a67b35" />
+                </linearGradient>
+                <linearGradient id={`${id}-shine`} gradientUnits="userSpaceOnUse" x1={cx-font*2.8} y1={cy+font} x2={cx+font*2.8} y2={cy-font}>
+                  <stop offset="0" stopColor="#fff6d3" stopOpacity="0" />
+                  <stop offset=".35" stopColor="#fff6d3" stopOpacity="0" />
+                  <stop offset=".47" stopColor="#fff6d3" stopOpacity=".22" />
+                  <stop offset=".5" stopColor="#ffffff" stopOpacity=".98" />
+                  <stop offset=".54" stopColor="#ffefbb" stopOpacity=".32" />
+                  <stop offset=".65" stopColor="#fff6d3" stopOpacity="0" />
+                  <stop offset="1" stopColor="#fff6d3" stopOpacity="0" />
+                  <animateTransform attributeName="gradientTransform" type="translate" values={`${-font*6} 0; ${font*6} 0; ${font*6} 0`} keyTimes="0; .57; 1" dur="3.8s" repeatCount="indefinite" />
+                </linearGradient>
+                <g id={`${id}-letters`} className="font-display" fontSize={font} textAnchor="middle" dominantBaseline="central" letterSpacing={-font*.025}>
+                  <text x={cx} y={cy-font*.48}>RATHOD&apos;S</text>
+                  <text x={cx} y={cy+font*.48}>GALLERY</text>
                 </g>
-                <rect width={width} height={height} fill={`url(#${id}-vignette)`} />
-              </svg>
-
-              <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-center"
-                style={{ transform: `scale(${1 + amount * .17})`, opacity: 1 - Math.max(0,(progress - .48)/.52) }}>
-                <p className="shutter-wordmark max-w-[94%] font-display text-[clamp(3rem,12vw,10rem)] leading-[.94] tracking-[-.025em] uppercase">
-                  <span className="block">Rathod&apos;s</span>
-                  <span className="block">Gallery</span>
-                </p>
-              </div>
-            </div>
-
+                {blades.map((blade,i)=>(
+                  <clipPath key={i} id={`${id}-clip-${i}`} clipPathUnits="userSpaceOnUse">
+                    <path d={blade.path} />
+                  </clipPath>
+                ))}
+                {closedBlades.map((blade,i)=>(
+                  <clipPath key={i} id={`${id}-letter-fragment-${i}`} clipPathUnits="userSpaceOnUse">
+                    <path d={blade.path} />
+                  </clipPath>
+                ))}
+                {blades.map((_,i)=>(
+                  <linearGradient key={i} id={`${id}-blade-${i}`} gradientUnits="userSpaceOnUse"
+                    x1={cx} y1={cy} x2={cx+Math.cos(i*SWEEP-1)*diagonal} y2={cy+Math.sin(i*SWEEP-1)*diagonal}>
+                    <stop offset="0" stopColor="#24292d"/>
+                    <stop offset=".37" stopColor="#151819"/>
+                    <stop offset=".80" stopColor="#080a0b"/>
+                    <stop offset="1" stopColor="#020303"/>
+                  </linearGradient>
+                ))}
+              </defs>
+              {/* One clipped wordmark copy per leaf, at the exact same position when closed.
+                  As that leaf retreats its individual lettering fragment travels with it. */}
+              {blades.map((blade,i)=>{
+                const move = inner * 1.02
+                const tx = Math.cos(blade.angle)*move
+                const ty = Math.sin(blade.angle)*move
+                const rotate = (turn-initialTurn)*180/Math.PI
+                return (
+                  <g key={i}>
+                    <g clipPath={`url(#${id}-clip-${i})`}>
+                      <path d={blade.path} fill={`url(#${id}-blade-${i})`}/>
+                      <g transform={`translate(${tx} ${ty}) rotate(${rotate} ${cx} ${cy})`}>
+                        <g clipPath={`url(#${id}-letter-fragment-${i})`}>
+                          <use href={`#${id}-letters`} fill={`url(#${id}-gold)`}/>
+                          <use href={`#${id}-letters`} fill={`url(#${id}-shine)`}/>
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+                )
+              })}
+              {/* These thin metallic seams follow the real contours, including through
+                  the wordmark; the background is visible only where the leaves separate. */}
+              {blades.map((blade,i)=>(
+                <g key={i} fill="none" strokeLinejoin="round">
+                  <path d={blade.seam} stroke="#010203" strokeWidth="2.5" />
+                  <path d={blade.seam} stroke="#657078" strokeOpacity=".22" strokeWidth=".7" />
+                  <path d={blade.edge} stroke="#080909" strokeWidth="1.8" />
+                  <path d={blade.edge} stroke="#a18b56" strokeOpacity=".28" strokeWidth=".65" />
+                </g>
+              ))}
+            </svg>
             <button type="button" onClick={skip} className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-40 focus:bg-black focus:px-4 focus:py-3 focus:text-gold-light">
               Skip intro
             </button>

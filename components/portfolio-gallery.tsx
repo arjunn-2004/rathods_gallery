@@ -7,6 +7,7 @@ import { PhotoLightbox } from './photo-lightbox'
 import { ReelFilmstrip } from './reel-filmstrip'
 import { VideoLightbox } from './video-lightbox'
 import { WorkTile } from './work-tile'
+import { SectionBackdrop } from './section-backdrop'
 
 const order = ['under-the-archway', 'profile-in-gold', 'golden-vows', 'stage-motion', 'dusk-shoreline', 'opening-reel', 'chiaroscuro', 'stage-light', 'light-trails', 'opening-frame']
 
@@ -30,10 +31,11 @@ export function PortfolioGallery() {
   return (
     <section id="work" aria-labelledby="work-heading" className="section-pad bg-black">
       <div className="section-inner">
-        <header className="flex flex-col gap-5 border-b border-ivory/15 pb-7 md:flex-row md:items-end md:justify-between">
+        <header className="section-title-wrap flex flex-col gap-5 border-b border-ivory/15 pb-7 md:flex-row md:items-end md:justify-between">
+          <SectionBackdrop label="WORK" />
           <div>
-            <p className="eyebrow mb-4">The portfolio</p>
-            <h2 id="work-heading" className="section-heading">Selected <span className="text-gold-light">work.</span></h2>
+            <p className="eyebrow mb-4">Selected work</p>
+            <h2 id="work-heading" className="section-heading"><span className="block">Every frame</span><span className="block text-gold-metal">tells a story.</span></h2>
           </div>
           {WORK_ITEMS.some(item => item.status === 'sample') && <p className="max-w-sm text-sm leading-relaxed text-ivory/60">Sample images and films are shown for illustration until real client work is added.</p>}
         </header>

@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { CAMERA } from '@/lib/equipment'
 import { EquipmentViewer } from './equipment-viewer'
 import { WORK_ITEMS } from '@/lib/portfolio'
+import { SectionBackdrop } from './section-backdrop'
 
 const frames = WORK_ITEMS.filter(item => ['golden-vows', 'stage-light', 'dusk-shoreline', 'profile-in-gold', 'under-the-archway'].includes(item.id))
 
@@ -11,9 +12,10 @@ export function CameraShowcase() {
   return (
     <div className="section-pad">
       <div className="section-inner">
-        <header className="border-b border-ivory/15 pb-6">
+        <header className="section-title-wrap flex flex-col justify-center border-b border-ivory/15 pb-6">
+          <SectionBackdrop label="EQUIPMENT" />
           <p className="eyebrow mb-4">Behind the frame</p>
-          <h3 className="section-heading">The <span className="text-gold-light">gear.</span></h3>
+          <h3 className="section-heading">The <span className="text-gold-metal">gear.</span></h3>
         </header>
         <div className="relative mx-auto mt-10 max-w-5xl overflow-hidden border border-ivory/10 bg-black">
           <div className="mx-auto flex max-w-[720px] items-center justify-center gap-2 px-4 pt-7 sm:gap-4 sm:px-8 sm:pt-10" aria-label="Sample visual styles">

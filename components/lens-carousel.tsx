@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { LENSES } from '@/lib/equipment'
 import { cn } from '@/lib/utils'
 import { EquipmentViewer } from './equipment-viewer'
+import { SectionBackdrop } from './section-backdrop'
 
 const SWIPE_THRESHOLD_PX = 45
 
@@ -54,11 +55,12 @@ export function LensCarousel() {
   return (
     <div className="section-pad bg-ink">
       <div className="section-inner">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="section-title-wrap flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <SectionBackdrop label="LENSES" />
           <div>
             <p className="eyebrow">Lenses</p>
             <h3 className="section-heading mt-4">
-              Three focal lengths
+              Three <span className="text-gold-metal">focal lengths.</span>
             </h3>
           </div>
           <p className="max-w-xs text-sm leading-relaxed text-ivory/55">
