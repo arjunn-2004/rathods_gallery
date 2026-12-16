@@ -135,7 +135,7 @@ export function ShutterIntro({ children, onComplete }: { children: ReactNode; on
                   <stop offset="1" stopColor="#fff6d3" stopOpacity="0" />
                   <animateTransform attributeName="gradientTransform" type="translate" values={`${-font*6} 0; ${font*6} 0; ${font*6} 0`} keyTimes="0; .57; 1" dur="3.8s" repeatCount="indefinite" />
                 </linearGradient>
-                <g id={`${id}-letters`} className="font-display" fontSize={font} textAnchor="middle" dominantBaseline="central" letterSpacing={-font*.025}>
+                <g id={`${id}-letters`} className="font-shutter" fontSize={font} textAnchor="middle" dominantBaseline="central" letterSpacing={-font*.025}>
                   <text x={cx} y={cy-font*.48}>RATHOD&apos;S</text>
                   <text x={cx} y={cy+font*.48}>GALLERY</text>
                 </g>

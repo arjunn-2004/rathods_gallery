@@ -1,14 +1,13 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Anton, Caveat, Dancing_Script, Manrope, Permanent_Marker } from 'next/font/google'
+import { Anton, Bebas_Neue, Caveat, Manrope } from 'next/font/google'
 import './globals.css'
 import { SITE } from '@/lib/site'
 
 const anton = Anton({ subsets: ['latin'], weight: '400', variable: '--font-anton', display: 'swap' })
 const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope', display: 'swap' })
 const caveat = Caveat({ subsets: ['latin'], variable: '--font-caveat', display: 'swap' })
-const marker = Permanent_Marker({ subsets: ['latin'], weight: '400', variable: '--font-marker', display: 'swap' })
-const cursive = Dancing_Script({ subsets: ['latin'], variable: '--font-cursive', display: 'swap' })
+const display = Bebas_Neue({ subsets: ['latin'], weight: '400', variable: '--font-bebas', display: 'swap' })
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -82,7 +81,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${anton.variable} ${manrope.variable} ${caveat.variable} ${marker.variable} ${cursive.variable} bg-black`}>
+    <html lang="en" className={`${anton.variable} ${manrope.variable} ${caveat.variable} ${display.variable} bg-black`}>
       <body className="antialiased">
         <script
           type="application/ld+json"

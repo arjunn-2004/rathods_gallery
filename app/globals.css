@@ -17,7 +17,8 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-border: var(--border);
   --color-ring: var(--ring);
-  --font-display: var(--font-anton), 'Bebas Neue', Impact, sans-serif;
+  --font-display: var(--font-bebas), 'Arial Narrow', Impact, sans-serif;
+  --font-shutter: var(--font-anton), Impact, sans-serif;
   --font-sans: var(--font-manrope), system-ui, sans-serif;
   --font-script: var(--font-caveat), cursive;
   --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
@@ -206,59 +207,33 @@ body::after { display: none; }
   .shutter-wordmark { filter: none; }
 }
 
-/* Layered chapter headings: a large muted word, its matching gold title
-   on the same baseline, and a separate handwritten subtitle below. */
+/* Quiet editorial headings: one tall title and a simple supporting line.
+   Gold remains an accent in interactive elements and the brand. */
 .chapter-heading {
   container-type: inline-size;
   width: 100%;
 }
-.chapter-stack {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: center;
-  isolation: isolate;
-}
-.chapter-backdrop,
 .chapter-name {
-  grid-area: 1 / 1;
   margin: 0;
-  white-space: nowrap;
-}
-.chapter-backdrop {
-  font-family: var(--font-marker), var(--font-script);
+  color: var(--color-ivory);
+  font-family: var(--font-display);
   font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -.035em;
+  font-size: clamp(3.35rem, 10.5cqw, 7.4rem);
+  line-height: .92;
+  letter-spacing: .025em;
   text-transform: uppercase;
-  font-size: clamp(2.8rem, var(--chapter-bg-size), 14rem);
-  color: rgb(245 241 232 / .11);
-  pointer-events: none;
-  user-select: none;
-}
-.chapter-name {
-  z-index: 1;
-  padding: 0 .12em .1em .045em;
-  font-family: var(--font-cursive), var(--font-script);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -.035em;
-  text-transform: none;
-  font-size: clamp(2.2rem, calc(var(--chapter-bg-size) * .73), 8rem);
-  background: linear-gradient(165deg, #f6d98d 5%, #e7bd53 68%, #c09a35 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  width: fit-content;
+  overflow-wrap: normal;
 }
 .chapter-subtitle {
-  margin: .35rem 0 0;
-  font-family: var(--font-cursive), var(--font-script);
-  font-size: clamp(1.65rem, 5.1cqw, 3.2rem);
-  line-height: 1.25;
-  font-weight: 600;
-  color: var(--color-gold-light);
+  margin: .85rem 0 0;
+  max-width: 46ch;
+  color: rgb(245 241 232 / .64);
+  font-family: var(--font-sans);
+  font-size: clamp(.95rem, 2.8cqw, 1.15rem);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0;
 }
 @media (min-width: 768px) {
-  .chapter-subtitle { margin-top: .55rem; }
+  .chapter-subtitle { margin-top: 1rem; }
 }
