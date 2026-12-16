@@ -7,7 +7,7 @@ import { LENSES } from '@/lib/equipment'
 import { cn } from '@/lib/utils'
 import { EquipmentViewer } from './equipment-viewer'
 
-const SWIPE_THRESHOLD_PX = 60
+const SWIPE_THRESHOLD_PX = 45
 
 /* Shortest signed distance from the active slide, so a three-item loop wraps cleanly. */
 function signedOffset(index: number, active: number, count: number) {
@@ -29,6 +29,7 @@ export function LensCarousel() {
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
     dragStartX.current = event.clientX
+    event.currentTarget.setPointerCapture(event.pointerId)
   }
 
   const handlePointerUp = (event: PointerEvent<HTMLDivElement>) => {
@@ -51,12 +52,12 @@ export function LensCarousel() {
   }
 
   return (
-    <div className="px-5 py-28 md:px-12 md:py-40">
-      <div className="mx-auto max-w-6xl">
+    <div className="section-pad bg-ink">
+      <div className="section-inner">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="eyebrow">Lenses</p>
-            <h3 className="mt-4 font-display text-[clamp(2.75rem,7vw,6rem)] leading-none text-ivory uppercase">
+            <h3 className="section-heading mt-4">
               Three focal lengths
             </h3>
           </div>
@@ -74,7 +75,7 @@ export function LensCarousel() {
           onPointerDown={handlePointerDown}
           onPointerUp={handlePointerUp}
           onPointerCancel={() => (dragStartX.current = null)}
-          className="relative mt-12 h-[min(78vw,470px)] touch-pan-y overflow-hidden outline-none select-none focus-visible:outline-offset-[-4px] md:h-[520px]"
+          className="relative mt-8 h-[min(72vw,390px)] touch-pan-y overflow-hidden outline-none select-none focus-visible:outline-offset-[-4px] md:h-[420px]"
         >
           {LENSES.map((item, index) => {
             const offset = signedOffset(index, active, count)
@@ -86,7 +87,7 @@ export function LensCarousel() {
                 aria-roledescription="slide"
                 aria-label={`${index + 1} of ${count}: ${item.name}`}
                 aria-hidden={!isActive}
-                className="absolute top-1/2 left-1/2 size-[min(62vw,400px)] transition-[translate,scale,opacity] duration-[900ms] ease-(--ease-cinematic)"
+                className="absolute top-1/2 left-1/2 size-[min(62vw,400px)] transition-[translate,scale,opacity] duration-[420ms] ease-(--ease-cinematic)"
                 style={{
                   translate: `calc(-50% + ${offset * 115}%) -50%`,
                   scale: isActive ? 1 : 0.7,
@@ -110,8 +111,8 @@ export function LensCarousel() {
           })}
         </div>
 
-        <div className="mt-8 text-center" aria-live="polite">
-          <h4 className="font-display text-[clamp(2.5rem,8vw,6.5rem)] leading-none text-ivory uppercase">
+        <div className="mt-4 text-center" aria-live="polite">
+          <h4 className="font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-none text-ivory uppercase">
             {lens.name}
           </h4>
           {lens.description && (
@@ -121,7 +122,7 @@ export function LensCarousel() {
           )}
         </div>
 
-        <div className="mt-10 flex items-center justify-center gap-6">
+        <div className="mt-5 flex items-center justify-center gap-6">
           <button
             type="button"
             onClick={() => step(-1)}
@@ -164,3 +165,4 @@ export function LensCarousel() {
     </div>
   )
 }
+

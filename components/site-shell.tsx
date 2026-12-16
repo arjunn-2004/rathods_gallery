@@ -12,7 +12,6 @@ import { Navbar } from './navbar'
 import { PortfolioGallery } from './portfolio-gallery'
 import { Services } from './services'
 import { ShutterIntro } from './shutter-intro'
-import { SmoothScroll } from './smooth-scroll'
 import { WhatsAppButton } from './whatsapp-button'
 
 export function SiteShell() {
@@ -21,8 +20,7 @@ export function SiteShell() {
 
   return (
     <>
-      <SmoothScroll />
-      <Navbar visible={introComplete} />
+      <Navbar visible />
       <main>
         <ShutterIntro onComplete={handleIntroComplete}>
           <Hero ready={introComplete} />
@@ -45,3 +43,4 @@ export function SiteShell() {
     </>
   )
 }
+

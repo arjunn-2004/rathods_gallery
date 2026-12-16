@@ -10,61 +10,21 @@ import { EquipmentViewer } from './equipment-viewer'
 export function GimbalShowcase() {
   const sectionRef = useRef<HTMLDivElement>(null)
   const titleRef = useRef<HTMLParagraphElement>(null)
-  const productRef = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion()
-
-  useGSAP(
-    () => {
-      if (reduced || !sectionRef.current) return
-      const scrollRange = {
-        trigger: sectionRef.current,
-        start: 'top bottom',
-        end: 'bottom top',
-        scrub: true,
-      }
-
-      gsap.fromTo(titleRef.current, { xPercent: -14 }, { xPercent: 8, ease: 'none', scrollTrigger: scrollRange })
-      gsap.fromTo(
-        productRef.current,
-        { yPercent: 16, rotate: -4, scale: 0.92 },
-        { yPercent: -4, rotate: 0, scale: 1, ease: 'none', scrollTrigger: scrollRange },
-      )
-    },
-    { scope: sectionRef, dependencies: [reduced] },
-  )
-
+  useGSAP(() => {
+    if (reduced || !sectionRef.current) return
+    gsap.fromTo(titleRef.current, { xPercent: -2 }, { xPercent: 2, ease: 'none', scrollTrigger: { trigger: sectionRef.current, start: 'top bottom', end: 'bottom top', scrub: true } })
+  }, { scope: sectionRef, dependencies: [reduced], revertOnUpdate: true })
   return (
-    <div
-      ref={sectionRef}
-      aria-labelledby="gimbal-heading"
-      className="relative isolate flex min-h-svh flex-col items-center justify-center overflow-hidden bg-black py-28"
-    >
-      <h3 id="gimbal-heading" className="sr-only">
-        RS 3 Mini gimbal
-      </h3>
-      <p
-        ref={titleRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-0 -z-10 w-full -translate-y-1/2 text-center font-display text-[24vw] leading-none whitespace-nowrap uppercase text-gold-metal select-none md:text-[25vw]"
-      >
-        RS3 MINI
-      </p>
-
-      <div
-        ref={productRef}
-        className="relative z-10 h-[min(88vw,720px)] w-[min(88vw,720px)] md:h-[min(56vw,760px)] md:w-[min(56vw,760px)]"
-      >
-        <EquipmentViewer
-          model={GIMBAL.model}
-          image={GIMBAL.image}
-          alt={GIMBAL.alt}
-          sizes="(min-width: 768px) 56vw, 88vw"
-        />
+    <div ref={sectionRef} aria-labelledby="gimbal-heading" className="section-pad bg-black pt-0">
+      <div className="section-inner relative isolate flex min-h-[360px] flex-col items-center justify-center overflow-hidden border border-ivory/10 px-4 py-9 sm:min-h-[540px]">
+        <h3 id="gimbal-heading" className="eyebrow relative z-10">Stabilizer</h3>
+        <p ref={titleRef} aria-hidden="true" className="pointer-events-none absolute top-1/2 left-0 z-0 w-full -translate-y-1/2 text-center font-display text-[clamp(4rem,16vw,13rem)] leading-none whitespace-nowrap uppercase text-gold-metal select-none">RS 3 MINI</p>
+        <div className="relative z-10 h-[clamp(250px,48vw,520px)] w-[min(100%,680px)] gimbal-product">
+          <EquipmentViewer model={GIMBAL.model} image={GIMBAL.image} alt={GIMBAL.alt} sizes="(min-width: 768px) 680px, 94vw" />
+        </div>
+        <p className="relative z-10 text-sm font-medium text-ivory/80">RS 3 Mini · Smooth, cinematic movement</p>
       </div>
-
-      <p className="relative z-10 mt-6 text-sm tracking-[0.35em] text-ivory/80 uppercase">
-        Every movement. Cinematic.
-      </p>
     </div>
   )
 }

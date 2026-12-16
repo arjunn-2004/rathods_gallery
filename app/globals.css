@@ -146,3 +146,50 @@ body::after {
     display: none;
   }
 }
+
+
+/* Editorial spacing and readable text over the supplied cinematic imagery. */
+html { scroll-behavior: smooth; }
+body { overflow-x: clip; }
+.hero-scrim {
+  background: linear-gradient(90deg, rgba(0,0,0,.91), rgba(0,0,0,.52) 46%, transparent 82%),
+              linear-gradient(0deg, rgba(0,0,0,.88), transparent 62%);
+}
+.hero-enter { animation: hero-enter .65s var(--ease-cinematic) both; }
+@keyframes hero-enter {
+  from { opacity: .65; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 767px) {
+  .hero-scrim {
+    background: linear-gradient(0deg, #000 2%, rgba(0,0,0,.83) 39%, rgba(0,0,0,.06) 86%);
+  }
+}
+.brand-mask {
+  background-image: linear-gradient(115deg, rgba(238,220,167,.9), rgba(245,215,142,.20)), url('/images/portfolio/hero-cinematic.jpg');
+  background-size: cover;
+  background-position: center;
+  animation: none;
+}
+body::after { display: none; }
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5.8vw, 6rem);
+  line-height: 1;
+  letter-spacing: -.012em;
+  text-transform: uppercase;
+}
+.section-pad { padding: clamp(4.5rem, 8vw, 8rem) clamp(1.5rem, 4.2vw, 4rem); }
+.section-inner { max-width: 1432px; margin-inline: auto; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-enter { animation: none; }
+}
+.gallery-enter { animation: gallery-enter .3s ease-out both; }
+@keyframes gallery-enter { from { opacity: .75; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .gallery-enter { animation: none; } }
+/* The supplied gimbal photo has a black background; soften the image edge so it
+   blends with the studio stage while keeping the background lettering legible. */
+.gimbal-product img {
+  mask-image: radial-gradient(ellipse 43% 56% at center, #000 66%, transparent 100%);
+}

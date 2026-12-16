@@ -22,8 +22,8 @@ export function MagneticLink({ href, children, variant = 'outline', external = f
     if (reduced || event.pointerType !== 'mouse' || !link) return
     const rect = link.getBoundingClientRect()
     gsap.to(link, {
-      x: (event.clientX - (rect.left + rect.width / 2)) * 0.25,
-      y: (event.clientY - (rect.top + rect.height / 2)) * 0.35,
+      x: (event.clientX - (rect.left + rect.width / 2)) * 0.07,
+      y: (event.clientY - (rect.top + rect.height / 2)) * 0.12,
       duration: 0.4,
       ease: 'power3.out',
     })
@@ -31,7 +31,7 @@ export function MagneticLink({ href, children, variant = 'outline', external = f
 
   const handlePointerLeave = () => {
     if (linkRef.current) {
-      gsap.to(linkRef.current, { x: 0, y: 0, duration: 0.8, ease: 'elastic.out(1, 0.4)' })
+      gsap.to(linkRef.current, { x: 0, y: 0, duration: 0.35, ease: 'power2.out' })
     }
   }
 
@@ -44,7 +44,7 @@ export function MagneticLink({ href, children, variant = 'outline', external = f
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       className={cn(
-        'inline-flex min-h-12 items-center justify-center gap-2 px-6 text-xs font-semibold tracking-[0.18em] uppercase transition-colors duration-300',
+        'inline-flex min-h-12 items-center justify-center gap-2 px-5 text-xs font-semibold tracking-[0.1em] uppercase transition-colors duration-300',
         variant === 'primary'
           ? 'bg-gold text-black hover:bg-gold-light'
           : 'border border-gold/60 text-ivory hover:border-gold-light hover:text-gold-light',
@@ -55,3 +55,4 @@ export function MagneticLink({ href, children, variant = 'outline', external = f
     </a>
   )
 }
+

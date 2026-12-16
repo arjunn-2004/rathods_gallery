@@ -15,7 +15,7 @@ export type EquipmentItem = {
 
 export const CAMERA: EquipmentItem = {
   id: 'sony-m3',
-  name: 'Sony M3',
+  name: 'Sony M3 (α7 III)',
   model: '/models/sony-m3.glb',
   image: '/images/equipment/sony-alpha-a7iii.jpg',
   alt: 'Full-frame mirrorless camera body on a black studio background',
@@ -55,3 +55,4 @@ export const GIMBAL: EquipmentItem = {
   image: '/images/equipment/rs3-mini.jpg',
   alt: 'Compact three-axis camera gimbal stabilizer on a black background',
 }
+

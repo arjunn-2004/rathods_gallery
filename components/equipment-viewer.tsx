@@ -24,7 +24,7 @@ type EquipmentViewerProps = {
 async function modelExists(url: string) {
   try {
     const response = await fetch(url, { method: 'HEAD' })
-    return response.ok
+    return response.ok && !response.headers.get('content-type')?.includes('text/html')
   } catch {
     return false
   }
@@ -83,3 +83,4 @@ export function EquipmentViewer({ model, image, alt, sizes, priority = false, cl
     </div>
   )
 }
+
