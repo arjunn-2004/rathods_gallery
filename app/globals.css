@@ -207,8 +207,7 @@ body::after { display: none; }
   .shutter-wordmark { filter: none; }
 }
 
-/* Quiet editorial headings: one tall title and a simple supporting line.
-   Gold remains an accent in interactive elements and the brand. */
+/* Quiet editorial headings with a gold, viewfinder-framed subtitle. */
 .chapter-heading {
   container-type: inline-size;
   width: 100%;
@@ -225,15 +224,34 @@ body::after { display: none; }
   overflow-wrap: normal;
 }
 .chapter-subtitle {
-  margin: .85rem 0 0;
-  max-width: 46ch;
-  color: rgb(245 241 232 / .64);
-  font-family: var(--font-sans);
-  font-size: clamp(.95rem, 2.8cqw, 1.15rem);
+  --focus-corner: .65rem;
+  --focus-line: rgb(245 241 232 / .66);
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 1rem 0 0;
+  padding: .65rem .9rem .5rem;
+  color: var(--color-gold-light);
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 4.2cqw, 1.8rem);
   font-weight: 400;
-  line-height: 1.55;
-  letter-spacing: 0;
+  line-height: 1.15;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  background:
+    linear-gradient(var(--focus-line), var(--focus-line)) top left / var(--focus-corner) 1px,
+    linear-gradient(var(--focus-line), var(--focus-line)) top left / 1px var(--focus-corner),
+    linear-gradient(var(--focus-line), var(--focus-line)) top right / var(--focus-corner) 1px,
+    linear-gradient(var(--focus-line), var(--focus-line)) top right / 1px var(--focus-corner),
+    linear-gradient(var(--focus-line), var(--focus-line)) bottom left / var(--focus-corner) 1px,
+    linear-gradient(var(--focus-line), var(--focus-line)) bottom left / 1px var(--focus-corner),
+    linear-gradient(var(--focus-line), var(--focus-line)) bottom right / var(--focus-corner) 1px,
+    linear-gradient(var(--focus-line), var(--focus-line)) bottom right / 1px var(--focus-corner);
+  background-repeat: no-repeat;
 }
 @media (min-width: 768px) {
-  .chapter-subtitle { margin-top: 1rem; }
+  .chapter-subtitle { margin-top: 1.2rem; padding-inline: 1.1rem; }
 }
