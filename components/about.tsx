@@ -8,7 +8,7 @@ export function About() {
     <section id="about" aria-labelledby="about-heading" className="section-pad bg-ink">
       <div className="section-inner grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
         <div>
-          <SectionHeading label="About" subtitle="Behind the lens." id="about-heading" />
+          <SectionHeading label="About" subtitle={["Behind", "the lens."]} id="about-heading" />
           <p className="mt-6 max-w-xl text-base leading-relaxed text-ivory/75 md:text-lg">
             Every moment has a story worth telling. We capture genuine emotions through photography, filmmaking and creative storytelling, so you can revisit them long after the day ends.
           </p>

@@ -37,7 +37,7 @@ export function Services() {
     <section id="services" aria-labelledby="services-heading" className="section-pad bg-ink">
       <div className="section-inner">
         <header className="mb-8">
-          <SectionHeading label="Services" subtitle={<><span className="text-ivory">What we </span><span className="text-gold-metal">capture.</span></>} id="services-heading" />
+          <SectionHeading label="Services" subtitle={["What we", "capture."]} id="services-heading" />
         </header>
         <ServiceLinks />
       </div>

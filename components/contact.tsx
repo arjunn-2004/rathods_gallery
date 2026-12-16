@@ -45,7 +45,7 @@ export function Contact() {
     >
       <div className="section-inner">
         <header>
-          <SectionHeading label="Contact" subtitle="Let's create something timeless." id="contact-heading" />
+          <SectionHeading label="Contact" subtitle={["Let's create", "something timeless."]} id="contact-heading" />
         </header>
 
         <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-x-10">

@@ -32,7 +32,7 @@ export function PortfolioGallery() {
     <section id="work" aria-labelledby="work-heading" className="section-pad bg-black">
       <div className="section-inner">
         <header className="flex flex-col gap-5 border-b border-ivory/15 pb-7 md:flex-row md:items-end md:justify-between">
-          <SectionHeading label="Work" subtitle="Every frame tells a story." id="work-heading" className="flex-1" />
+          <SectionHeading label="Work" subtitle={["Every frame", "tells a story."]} id="work-heading" className="flex-1" />
           {WORK_ITEMS.some(item => item.status === 'sample') && <p className="max-w-sm text-sm leading-relaxed text-ivory/60">Sample images and films are shown for illustration until real client work is added.</p>}
         </header>
         <div role="group" aria-label="Filter work by category" className="mt-6 flex gap-2 overflow-x-auto pb-3">

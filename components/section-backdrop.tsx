@@ -1,8 +1,6 @@
-import type { ReactNode } from 'react'
-
 type SectionHeadingProps = {
   label: string
-  subtitle?: ReactNode
+  subtitle?: readonly [white: string, gold: string]
   id?: string
   as?: 'h2' | 'h3'
   className?: string
@@ -13,7 +11,12 @@ export function SectionHeading({ label, subtitle, id, as: Heading = 'h2', classN
   return (
     <div className={`chapter-heading min-w-0 ${className}`}>
       <Heading id={id} className="chapter-name">{label}</Heading>
-      {subtitle && <p className="chapter-subtitle">{subtitle}</p>}
+      {subtitle && (
+        <p className="chapter-subtitle">
+          <span className="text-ivory">{subtitle[0]} </span>
+          <span className="text-gold-metal">{subtitle[1]}</span>
+        </p>
+      )}
     </div>
   )
 }

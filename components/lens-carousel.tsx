@@ -56,7 +56,7 @@ export function LensCarousel() {
     <div className="section-pad bg-black">
       <div className="section-inner">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <SectionHeading label="Lenses" subtitle="Three focal lengths." as="h3" className="flex-1" />
+          <SectionHeading label="Lenses" subtitle={["Three", "focal lengths."]} as="h3" className="flex-1" />
           <p className="max-w-xs text-sm leading-relaxed text-ivory/55">
             Drag the lens to rotate. Swipe or use the arrows to switch.
           </p>
