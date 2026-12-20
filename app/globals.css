@@ -17,7 +17,8 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-border: var(--border);
   --color-ring: var(--ring);
-  --font-display: var(--font-anton), 'Bebas Neue', Impact, sans-serif;
+  --font-display: var(--font-bebas), 'Arial Narrow', Impact, sans-serif;
+  --font-shutter: var(--font-anton), Impact, sans-serif;
   --font-sans: var(--font-manrope), system-ui, sans-serif;
   --font-script: var(--font-caveat), cursive;
   --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
@@ -145,4 +146,194 @@ body::after {
   body::after {
     display: none;
   }
+}
+
+
+/* Editorial spacing and readable text over the supplied cinematic imagery. */
+html { scroll-behavior: smooth; }
+body { overflow-x: clip; }
+.hero-scrim {
+  background: linear-gradient(90deg, rgba(0,0,0,.91), rgba(0,0,0,.52) 46%, transparent 82%),
+              linear-gradient(0deg, rgba(0,0,0,.88), transparent 62%);
+}
+.hero-enter { animation: hero-enter .65s var(--ease-cinematic) both; }
+@keyframes hero-enter {
+  from { opacity: .65; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 767px) {
+  .hero-scrim {
+    background: linear-gradient(0deg, #000 2%, rgba(0,0,0,.83) 39%, rgba(0,0,0,.06) 86%);
+  }
+}
+.brand-mask {
+  background-image: linear-gradient(115deg, rgba(238,220,167,.9), rgba(245,215,142,.20)), url('/images/portfolio/hero-cinematic.jpg');
+  background-size: cover;
+  background-position: center;
+  animation: none;
+}
+body::after { display: none; }
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5.8vw, 6rem);
+  line-height: 1;
+  letter-spacing: -.012em;
+  text-transform: uppercase;
+}
+.section-pad { padding: clamp(4.5rem, 8vw, 8rem) clamp(1.5rem, 4.2vw, 4rem); }
+.section-inner { max-width: 1432px; margin-inline: auto; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-enter { animation: none; }
+}
+.gallery-enter { animation: gallery-enter .3s ease-out both; }
+@keyframes gallery-enter { from { opacity: .75; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .gallery-enter { animation: none; } }
+/* The supplied gimbal photo has a black background; soften the image edge so it
+   blends with the studio stage while keeping the background lettering legible. */
+.gimbal-product img {
+  mask-image: radial-gradient(ellipse 43% 56% at center, #000 66%, transparent 100%);
+}
+
+.shutter-wordmark {
+  background: linear-gradient(158deg, #fff1ce 2%, #d7b76d 31%, #b98b42 56%, #f2d594 78%, #8d692f 100%);
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  filter: drop-shadow(0 2px 14px rgba(0,0,0,.7));
+  user-select: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shutter-wordmark { filter: none; }
+}
+
+/* Quiet editorial headings with a gold, viewfinder-framed subtitle. */
+.chapter-heading {
+  container-type: inline-size;
+  width: 100%;
+}
+.chapter-name {
+  margin: 0;
+  color: var(--color-ivory);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3.35rem, 10.5cqw, 7.4rem);
+  line-height: .92;
+  letter-spacing: .025em;
+  text-transform: uppercase;
+  overflow-wrap: normal;
+  width: fit-content;
+  max-width: 100%;
+}
+/* Staggered split-flap lettering: each ivory face turns over to metallic
+   gold. Both faces occupy the same grid cell, so the heading never jumps. */
+.chapter-flip-word {
+  display: inline-block;
+}
+.chapter-flip-slot {
+  display: inline-block;
+  perspective: 5em;
+  vertical-align: top;
+}
+.chapter-flip-letter {
+  display: inline-grid;
+  transform-style: preserve-3d;
+  transition: transform .57s var(--ease-cinematic);
+  transition-delay: var(--flip-delay, 0ms);
+}
+.chapter-flip-front,
+.chapter-flip-back {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.chapter-flip-back {
+  transform: rotateX(180deg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .chapter-name:hover .chapter-flip-letter {
+    transform: rotateX(-180deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chapter-flip-letter { transition: none; }
+}
+.chapter-subtitle {
+  --focus-corner: .65rem;
+  --focus-line: rgb(245 241 232 / .66);
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 1rem 0 0;
+  padding: .65rem .9rem .5rem;
+  color: var(--color-gold-light);
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 4.2cqw, 1.8rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  background:
+    linear-gradient(var(--focus-line), var(--focus-line)) top left / var(--focus-corner) 1px,
+    linear-gradient(var(--focus-line), var(--focus-line)) top left / 1px var(--focus-corner),
+    linear-gradient(var(--focus-line), var(--focus-line)) top right / var(--focus-corner) 1px,
+    linear-gradient(var(--focus-line), var(--focus-line)) top right / 1px var(--focus-corner),
+    linear-gradient(var(--focus-line), var(--focus-line)) bottom left / var(--focus-corner) 1px,
+    linear-gradient(var(--focus-line), var(--focus-line)) bottom left / 1px var(--focus-corner),
+    linear-gradient(var(--focus-line), var(--focus-line)) bottom right / var(--focus-corner) 1px,
+    linear-gradient(var(--focus-line), var(--focus-line)) bottom right / 1px var(--focus-corner);
+  background-repeat: no-repeat;
+}
+@media (min-width: 768px) {
+  .chapter-subtitle { margin-top: 1.2rem; padding-inline: 1.1rem; }
+}
+
+/* Service titles behave like a camera viewfinder on hover, keyboard focus,
+   or touch press. The focus corners never shift the text or the row. */
+.service-row-number {
+  color: rgb(245 241 232 / .43);
+  transition: color .25s ease;
+}
+.service-row-title {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  color: rgb(245 241 232 / .68);
+  transition: color .25s ease;
+}
+.service-row-title::after {
+  --corner: .48rem;
+  --line: rgb(245 241 232 / .82);
+  content: '';
+  position: absolute;
+  inset: -.32rem -.42rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .25s ease;
+  background:
+    linear-gradient(var(--line), var(--line)) top left / var(--corner) 1px,
+    linear-gradient(var(--line), var(--line)) top left / 1px var(--corner),
+    linear-gradient(var(--line), var(--line)) top right / var(--corner) 1px,
+    linear-gradient(var(--line), var(--line)) top right / 1px var(--corner),
+    linear-gradient(var(--line), var(--line)) bottom left / var(--corner) 1px,
+    linear-gradient(var(--line), var(--line)) bottom left / 1px var(--corner),
+    linear-gradient(var(--line), var(--line)) bottom right / var(--corner) 1px,
+    linear-gradient(var(--line), var(--line)) bottom right / 1px var(--corner);
+  background-repeat: no-repeat;
+}
+.service-row:is(:hover, :focus-visible, :active) .service-row-number {
+  color: var(--color-gold);
+}
+.service-row:is(:hover, :focus-visible, :active) .service-row-title {
+  color: var(--color-ivory);
+}
+.service-row:is(:hover, :focus-visible, :active) .service-row-title::after {
+  opacity: 1;
+}
+.service-row:focus-visible {
+  /* The high-contrast viewfinder corners are the keyboard focus indicator. */
+  outline: none;
 }

@@ -1,67 +1,24 @@
 'use client'
 
-import { useRef } from 'react'
-import { useGSAP } from '@gsap/react'
-import { gsap } from '@/lib/gsap'
-import { useReducedMotion } from '@/hooks/use-reduced-motion'
 import { CAMERA } from '@/lib/equipment'
-import { CurvedPhotoGallery } from './curved-photo-gallery'
 import { EquipmentViewer } from './equipment-viewer'
+import { SectionHeading } from './section-backdrop'
 
 export function CameraShowcase() {
-  const rootRef = useRef<HTMLDivElement>(null)
-  const reduced = useReducedMotion()
-
-  useGSAP(
-    () => {
-      if (reduced || !rootRef.current) return
-      const trigger = { trigger: rootRef.current, start: 'top 70%' }
-
-      gsap.from('[data-camera-body]', { y: 120, opacity: 0, duration: 1.8, ease: 'power3.out', scrollTrigger: trigger })
-      gsap.from('[data-camera-name]', {
-        x: 60,
-        opacity: 0,
-        duration: 1.2,
-        delay: 0.9,
-        ease: 'power3.out',
-        scrollTrigger: trigger,
-      })
-      gsap.to('[data-camera-body]', {
-        yPercent: -6,
-        ease: 'none',
-        scrollTrigger: { trigger: rootRef.current, start: 'top bottom', end: 'bottom top', scrub: true },
-      })
-    },
-    { scope: rootRef, dependencies: [reduced] },
-  )
-
   return (
-    <div ref={rootRef} className="px-5 pt-28 md:px-12 md:pt-36">
-      <div className="mx-auto max-w-6xl">
-        <h3 className="sr-only">Camera</h3>
-        <p className="eyebrow">Camera</p>
-        <div className="relative mt-10 aspect-[4/5] md:aspect-[16/9]">
-          <CurvedPhotoGallery />
-
-          <div
-            data-camera-body
-            className="absolute inset-x-[6%] top-[30%] bottom-0 z-10 md:inset-x-[14%] md:top-[24%]"
-          >
-            <EquipmentViewer
-              model={CAMERA.model}
-              image={CAMERA.image}
-              alt={CAMERA.alt}
-              sizes="(min-width: 768px) 60vw, 94vw"
-              priority
-            />
+    <div className="section-pad pb-0">
+      <div className="section-inner">
+        <header className="pb-6">
+          <SectionHeading label="Equipment" subtitle={["The", "gear."]} id="equipment-heading" />
+        </header>
+        <div className="relative mx-auto grid max-w-6xl min-w-0 items-center gap-4 pt-6 sm:grid-cols-[1.45fr_.55fr] sm:gap-3">
+          <div className="relative mx-auto aspect-[5/4] min-h-[260px] w-full max-w-[780px] min-w-0 sm:aspect-[4/3]">
+            <EquipmentViewer model={CAMERA.model} image={CAMERA.image} alt={CAMERA.alt} sizes="(min-width: 768px) 720px, 94vw" />
           </div>
-
-          <p
-            data-camera-name
-            className="absolute right-[2%] bottom-[6%] z-20 font-script text-[clamp(3.75rem,12vw,9rem)] leading-none text-gold-light md:top-[56%] md:bottom-auto md:right-[1%]"
-          >
-            Sony M3
-          </p>
+          <div className="relative text-center sm:text-left">
+            <p className="font-script text-[clamp(3.5rem,8vw,6.7rem)] leading-[0.9] text-gold-light">Sony M3</p>
+            <p className="mt-3 text-sm text-ivory/65">Sony α7 III · Full-frame mirrorless</p>
+          </div>
         </div>
       </div>
     </div>

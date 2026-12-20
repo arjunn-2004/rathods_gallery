@@ -5,6 +5,7 @@ import { SERVICES } from '@/lib/services'
 import { SITE } from '@/lib/site'
 import { BOOKING_MESSAGE, buildEnquiryMessage, buildWhatsAppUrl, type EnquiryDetails } from '@/lib/whatsapp'
 import { MagneticLink } from './magnetic-link'
+import { SectionHeading } from './section-backdrop'
 
 const EMPTY_ENQUIRY: EnquiryDetails = {
   name: '',
@@ -16,8 +17,8 @@ const EMPTY_ENQUIRY: EnquiryDetails = {
 }
 
 const FIELD_CLASS =
-  'w-full border-b border-ivory/25 bg-transparent py-3 text-base text-ivory placeholder:text-ivory/35 focus:border-gold-light'
-const LABEL_CLASS = 'text-xs font-semibold tracking-[0.2em] text-ivory/60 uppercase'
+  'w-full min-w-0 border border-ivory/20 bg-ink px-3 py-3 text-base text-ivory placeholder:text-ivory/35 focus:border-gold-light'
+const LABEL_CLASS = 'text-xs font-semibold tracking-[0.1em] text-ivory/75 uppercase'
 
 export function Contact() {
   const [details, setDetails] = useState<EnquiryDetails>(EMPTY_ENQUIRY)
@@ -40,24 +41,20 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative overflow-hidden bg-black px-5 py-28 md:px-12 md:py-44"
+      className="section-pad bg-black"
     >
-      <div className="mx-auto max-w-[1600px]">
-        <h2
-          id="contact-heading"
-          className="font-display text-[clamp(3.5rem,11vw,12rem)] leading-[0.86] uppercase"
-        >
-          <span className="block text-ivory">Let&apos;s create</span>
-          <span className="text-gold-metal block">something timeless.</span>
-        </h2>
+      <div className="section-inner">
+        <header>
+          <SectionHeading label="Contact" subtitle={["Let's create", "something timeless."]} id="contact-heading" />
+        </header>
 
-        <div className="mt-16 grid gap-16 md:grid-cols-12 md:gap-x-10">
-          <div className="flex flex-col gap-10 md:col-span-4">
+        <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-x-10">
+          <div className="flex flex-col gap-10 lg:col-span-4">
             <div>
               <p className="eyebrow">Direct</p>
               <a
                 href={`tel:${SITE.phoneTel}`}
-                className="mt-4 block font-display text-4xl text-ivory uppercase hover:text-gold-light md:text-5xl"
+                className="mt-4 block text-[clamp(1.5rem,3vw,2.25rem)] font-semibold text-ivory hover:text-gold-light"
               >
                 {SITE.phoneDisplay}
               </a>
@@ -93,8 +90,8 @@ export function Contact() {
             </ul>
           </div>
 
-          <div className="md:col-span-7 md:col-start-6">
-            <form onSubmit={handleSubmit} className="grid gap-x-8 gap-y-8 md:grid-cols-2">
+          <div className="lg:col-span-7 lg:col-start-6">
+            <form onSubmit={handleSubmit} className="grid gap-x-5 gap-y-5 md:grid-cols-2">
               <div className="flex flex-col gap-2">
                 <label htmlFor="enquiry-name" className={LABEL_CLASS}>
                   Name
@@ -102,6 +99,7 @@ export function Contact() {
                 <input
                   id="enquiry-name"
                   name="name"
+                  placeholder="Your name"
                   required
                   autoComplete="name"
                   value={details.name}
@@ -117,6 +115,7 @@ export function Contact() {
                 <input
                   id="enquiry-phone"
                   name="phone"
+                  placeholder="+91"
                   type="tel"
                   required
                   autoComplete="tel"
@@ -137,7 +136,7 @@ export function Contact() {
                   required
                   value={details.service}
                   onChange={updateField('service')}
-                  className={`${FIELD_CLASS} appearance-none rounded-none`}
+                  className={`${FIELD_CLASS} rounded-none`}
                 >
                   <option value="" disabled>
                     Select a service
@@ -174,6 +173,7 @@ export function Contact() {
                 <input
                   id="enquiry-location"
                   name="location"
+                  placeholder="City or venue"
                   autoComplete="off"
                   value={details.location}
                   onChange={updateField('location')}
@@ -188,6 +188,7 @@ export function Contact() {
                 <textarea
                   id="enquiry-message"
                   name="message"
+                  placeholder="What would you like us to capture?"
                   required
                   rows={4}
                   value={details.message}
@@ -231,3 +232,4 @@ export function Contact() {
     </section>
   )
 }
+

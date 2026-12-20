@@ -47,17 +47,17 @@ Use web-sized files: stills around 2000 px on the long edge as JPEG or WebP, and
 
 ## 360° equipment models
 
-The viewer looks for these files and only enables drag-to-rotate when one exists:
+The five interactive GLB models in `public/models/` are original detailed visual approximations of the equipment, generated using Blender from `scripts/generate-equipment-models.py`. They are not official CAD models or exact replicas. Their gzip-compressed files are loaded directly by the 3D viewer and include engraved markings, optical surfaces, controls, mechanical features and front, back, and side geometry:
 
-- `public/models/sony-m3.glb`
-- `public/models/sony-35mm.glb`
-- `public/models/sony-50mm.glb`
-- `public/models/sony-85mm.glb`
-- `public/models/rs3-mini.glb`
+- `public/models/sony-m3.glb.gz`
+- `public/models/sony-35mm.glb.gz`
+- `public/models/sony-50mm.glb.gz`
+- `public/models/sony-85mm.glb.gz`
+- `public/models/rs3-mini.glb.gz`
 
-Until a file is added, the viewer shows the static product photograph and the "Drag to explore 360°" hint is hidden. Keep models small (ideally under 3 MB, a few thousand triangles, compressed textures) so they load well on mobile. Only use models you have the rights to distribute and record their source here.
+The viewer automatically rotates when visible and lets visitors drag to inspect all sides, pause/resume, and rotate with buttons or arrow keys. Touch vertical motion still scrolls the page. Reduced-motion preferences disable initial autoplay. If 3D rendering is unavailable, transparent studio previews rendered from the models by `scripts/render-equipment-previews.py` remain visible. Replace these approximations with licensed, accurate equipment models at the same paths whenever available.
 
-Asset sources: the sample photographs, portraits and videos in this repository were generated for layout testing and are placeholders, not client work. The equipment images are generated stand-ins. Replace them with photographs of your own equipment before launch.
+Asset sources: the sample photographs, portraits and videos in this repository were generated for layout testing and are placeholders, not client work. The equipment previews are renders of our own visual approximations, not photographs of the owner’s actual equipment.
 
 ## Structure
 
@@ -70,7 +70,7 @@ hooks/          reduced-motion detection
 
 ## Motion and accessibility
 
-- The opening aperture is scroll-linked. Visitors can press "Skip intro", and reduced-motion visitors get an "Enter the gallery" button with no scroll-driven motion.
+- The full-screen opening uses eight curved, individually clipped iris blades. On scroll the blade contours and their attached, shining wordmark fragments move together; the reveal is shaped by the blades themselves, not a circular mask. No visible opening instruction is shown. A keyboard-focusable skip control and reduced-motion bypass are included.
 - Lenis smooth scrolling is disabled when `prefers-reduced-motion` is set.
 - Video previews only play while on screen, and reduced-motion visitors see poster frames instead.
 - Lightboxes use native `<dialog>` elements with keyboard navigation and focus return.
@@ -82,3 +82,4 @@ The contact form builds a WhatsApp message from the visitor's answers. It does n
 ## Deployment
 
 Deploy to Vercel as a standard Next.js project. Set `NEXT_PUBLIC_SITE_URL` to the production domain. Analytics is enabled in production builds only.
+

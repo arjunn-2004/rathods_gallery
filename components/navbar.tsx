@@ -61,27 +61,28 @@ export function Navbar({ visible }: NavbarProps) {
   return (
     <>
       <header
+        inert={!visible}
         className={cn(
-          'fixed inset-x-0 top-0 z-40 transition-[opacity,transform] duration-700 ease-(--ease-cinematic)',
+          'fixed inset-x-0 top-0 z-40 border-b border-ivory/10 bg-black/80 backdrop-blur-xl transition-[opacity,transform] duration-700 ease-(--ease-cinematic)',
           visible ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-full opacity-0',
         )}
       >
         <nav
           aria-label="Primary"
-          className="mx-auto grid h-20 max-w-[1800px] grid-cols-[1fr_auto] items-center gap-6 px-5 md:grid-cols-[1fr_auto_1fr] md:px-10"
+          className="mx-auto grid h-[68px] max-w-[1560px] grid-cols-[1fr_auto] items-center gap-6 px-5 lg:grid-cols-[1fr_auto_1fr] sm:px-10 lg:px-16"
         >
-          <a href="#home" className="font-display text-2xl tracking-wide text-ivory uppercase">
+          <a href="#home" className="font-display text-xl tracking-wide sm:text-2xl text-ivory uppercase">
             Rathod&apos;s <span className="text-gold">Gallery</span>
           </a>
 
-          <ul className="hidden items-center gap-8 md:flex">
+          <ul className="hidden items-center gap-5 xl:gap-7 lg:flex">
             {NAV_ITEMS.map((item) => (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
                   aria-current={activeId === item.id ? 'true' : undefined}
                   className={cn(
-                    'text-xs font-semibold tracking-[0.22em] uppercase transition-colors hover:text-gold-light',
+                    'text-xs font-semibold tracking-[0.12em] uppercase transition-colors hover:text-gold-light',
                     activeId === item.id ? 'text-gold' : 'text-ivory/75',
                   )}
                 >
@@ -92,7 +93,7 @@ export function Navbar({ visible }: NavbarProps) {
           </ul>
 
           <div className="flex items-center justify-end gap-3">
-            <div className="hidden md:block">
+            <div className="hidden lg:block">
               <MagneticLink href={BOOKING_HREF} external>
                 Book a Shoot
               </MagneticLink>
@@ -103,7 +104,7 @@ export function Navbar({ visible }: NavbarProps) {
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               aria-label="Open menu"
-              className="inline-flex size-11 items-center justify-center text-ivory md:hidden"
+              className="inline-flex size-11 items-center justify-center text-ivory lg:hidden"
             >
               <Menu aria-hidden="true" className="size-6" />
             </button>
@@ -115,7 +116,7 @@ export function Navbar({ visible }: NavbarProps) {
         id="mobile-menu"
         aria-hidden={!menuOpen}
         className={cn(
-          'fixed inset-0 z-50 flex flex-col bg-black px-5 pt-24 pb-10 transition-[opacity,visibility] duration-500 md:hidden',
+          'fixed inset-0 z-50 flex flex-col bg-black px-5 pt-22 pb-8 overflow-y-auto transition-[opacity,visibility] duration-500 lg:hidden',
           menuOpen ? 'visible opacity-100' : 'invisible opacity-0',
         )}
       >
@@ -137,7 +138,7 @@ export function Navbar({ visible }: NavbarProps) {
                 onClick={() => setMenuOpen(false)}
                 style={{ transitionDelay: menuOpen ? `${120 + index * 70}ms` : '0ms' }}
                 className={cn(
-                  'block font-display text-[16vw] leading-[0.95] uppercase transition-[transform,opacity,color] duration-700 ease-(--ease-cinematic)',
+                  'block font-display text-[clamp(2.5rem,10vw,4rem)] leading-[1.12] uppercase transition-[transform,opacity,color] duration-700 ease-(--ease-cinematic)',
                   menuOpen ? 'translate-y-0 opacity-100' : 'translate-y-[110%] opacity-0',
                   activeId === item.id ? 'text-gold' : 'text-ivory',
                 )}
@@ -155,3 +156,4 @@ export function Navbar({ visible }: NavbarProps) {
     </>
   )
 }
+

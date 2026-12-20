@@ -1,89 +1,45 @@
-'use client'
+import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
+import { SERVICES, type Service } from '@/lib/services'
+import { SectionHeading } from './section-backdrop'
 
-import Image from 'next/image'
-import { useState } from 'react'
-import { SERVICES } from '@/lib/services'
-import { cn } from '@/lib/utils'
+export function ServiceLinks({ services = SERVICES }: { services?: Service[] }) {
+  return (
+    <ul className="divide-y divide-ivory/15 border-y border-ivory/15">
+      {services.map(service => (
+          <li key={service.id}>
+            <Link
+              href={`/services/${service.id}`}
+              aria-label={`View ${service.title} samples`}
+              className="service-row group grid w-full grid-cols-[2.1rem_minmax(0,1fr)_1.25rem] items-start gap-x-3 py-6 sm:grid-cols-[3.25rem_minmax(0,1fr)_2.5rem] sm:gap-x-5 sm:py-8 lg:grid-cols-[4rem_minmax(0,1fr)_3rem] lg:py-10"
+            >
+              <span aria-hidden="true" className="service-row-number font-shutter text-[clamp(1.45rem,3.1vw,2.7rem)] leading-none tabular-nums">
+                {service.number}
+              </span>
+              <span className="min-w-0">
+                <span className="service-row-title font-display text-[clamp(1.35rem,3vw,2.4rem)] leading-none uppercase tracking-wide">
+                  {service.title}
+                </span>
+                <span className="mt-2 block max-w-xl text-[.83rem] leading-relaxed text-ivory/65 sm:text-base">
+                  {service.description}
+                </span>
+              </span>
+              <ArrowUpRight className="mt-1 size-5 justify-self-end text-gold-light transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:size-6" aria-hidden="true" />
+            </Link>
+          </li>
+      ))}
+    </ul>
+  )
+}
 
 export function Services() {
-  const [activeIndex, setActiveIndex] = useState(0)
-  const active = SERVICES[activeIndex]
-
   return (
-    <section
-      id="services"
-      aria-labelledby="services-heading"
-      className="bg-ink px-5 py-28 md:px-12 md:py-40"
-    >
-      <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-12 md:gap-x-10">
-        <div className="order-2 md:order-1 md:col-span-7">
-          <p className="eyebrow">Services</p>
-          <h2
-            id="services-heading"
-            className="mt-6 font-display text-[clamp(3rem,8vw,8.5rem)] leading-[0.88] text-ivory uppercase"
-          >
-            What we capture
-          </h2>
-
-          <ol className="mt-12 border-t border-ivory/10">
-            {SERVICES.map((service, index) => {
-              const isActive = index === activeIndex
-              return (
-                <li key={service.id} className="border-b border-ivory/10">
-                  <button
-                    type="button"
-                    aria-pressed={isActive}
-                    onClick={() => setActiveIndex(index)}
-                    onMouseEnter={() => setActiveIndex(index)}
-                    onFocus={() => setActiveIndex(index)}
-                    className="group flex w-full items-baseline gap-5 py-6 text-left md:gap-8 md:py-8"
-                  >
-                    <span
-                      className={cn(
-                        'shrink-0 font-display text-[clamp(2.25rem,5vw,4.5rem)] leading-none transition-colors duration-500',
-                        isActive ? 'text-gold' : 'text-ivory/25 group-hover:text-ivory/50',
-                      )}
-                    >
-                      {service.number}
-                    </span>
-                    <span className="flex min-w-0 flex-col gap-2">
-                      <span
-                        className={cn(
-                          'font-display text-[clamp(2rem,4.2vw,3.75rem)] leading-none uppercase transition-colors duration-500',
-                          isActive ? 'text-ivory' : 'text-ivory/60 group-hover:text-ivory',
-                        )}
-                      >
-                        {service.title}
-                      </span>
-                      <span className="max-w-md text-sm leading-relaxed text-ivory/60">{service.description}</span>
-                    </span>
-                  </button>
-                </li>
-              )
-            })}
-          </ol>
-        </div>
-
-        <div className="order-1 md:order-2 md:col-span-5 md:sticky md:top-32 md:self-start">
-          <div className="relative aspect-[4/5] overflow-hidden bg-black">
-            {SERVICES.map((service, index) => (
-              <Image
-                key={service.id}
-                src={service.image}
-                alt={index === activeIndex ? service.alt : ''}
-                fill
-                sizes="(min-width: 768px) 40vw, 100vw"
-                className={cn(
-                  'object-cover transition-opacity duration-1000 ease-(--ease-cinematic)',
-                  index === activeIndex ? 'opacity-100' : 'opacity-0',
-                )}
-              />
-            ))}
-          </div>
-          <p className="mt-4 text-xs tracking-[0.2em] text-ivory/50 uppercase">
-            {active.title} · <span className="text-gold-light">Sample image</span>
-          </p>
-        </div>
+    <section id="services" aria-labelledby="services-heading" className="section-pad bg-ink">
+      <div className="section-inner">
+        <header className="mb-8">
+          <SectionHeading label="Services" subtitle={["What we", "capture."]} id="services-heading" />
+        </header>
+        <ServiceLinks />
       </div>
     </section>
   )

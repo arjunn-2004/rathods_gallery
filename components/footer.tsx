@@ -10,8 +10,8 @@ const FOOTER_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="bg-black px-5 pt-20 pb-10 md:px-12">
-      <div className="mx-auto max-w-[1600px]">
+    <footer className="border-t border-ivory/15 bg-black px-6 pt-10 pb-24 sm:px-10 lg:px-16">
+      <div className="section-inner">
         <nav aria-label="Footer" className="flex flex-wrap gap-x-8 gap-y-4">
           {FOOTER_LINKS.map((link) => (
             <a
@@ -26,7 +26,7 @@ export function Footer() {
 
         <p
           aria-hidden="true"
-          className="mt-16 font-display text-[11.6vw] leading-[0.8] whitespace-nowrap text-ivory uppercase select-none"
+          className="mt-10 font-display text-[clamp(2.5rem,8.5vw,8rem)] leading-none text-gold-light uppercase select-none"
         >
           Rathod&apos;s Gallery
         </p>
@@ -35,9 +35,9 @@ export function Footer() {
           <p>
             &copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.
           </p>
-          <p>Placeholder media is shown until client work is added.</p>
         </div>
       </div>
     </footer>
   )
 }
+
