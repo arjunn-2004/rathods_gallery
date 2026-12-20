@@ -222,6 +222,41 @@ body::after { display: none; }
   letter-spacing: .025em;
   text-transform: uppercase;
   overflow-wrap: normal;
+  width: fit-content;
+  max-width: 100%;
+}
+/* Staggered split-flap lettering: each ivory face turns over to metallic
+   gold. Both faces occupy the same grid cell, so the heading never jumps. */
+.chapter-flip-word {
+  display: inline-block;
+}
+.chapter-flip-slot {
+  display: inline-block;
+  perspective: 5em;
+  vertical-align: top;
+}
+.chapter-flip-letter {
+  display: inline-grid;
+  transform-style: preserve-3d;
+  transition: transform .57s var(--ease-cinematic);
+  transition-delay: var(--flip-delay, 0ms);
+}
+.chapter-flip-front,
+.chapter-flip-back {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.chapter-flip-back {
+  transform: rotateX(180deg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .chapter-name:hover .chapter-flip-letter {
+    transform: rotateX(-180deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chapter-flip-letter { transition: none; }
 }
 .chapter-subtitle {
   --focus-corner: .65rem;
