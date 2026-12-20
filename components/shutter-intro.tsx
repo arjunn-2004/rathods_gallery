@@ -7,6 +7,8 @@ import { useReducedMotion } from '@/hooks/use-reduced-motion'
 
 const BLADES = 8
 const SWEEP = Math.PI * 2 / BLADES
+const OPEN_ANGLE = 62
+const PIVOT_OFFSET = OPEN_ANGLE * Math.PI / 720
 const DEFAULT_SIZE = { width: 1600, height: 900 }
 type Point = { x: number; y: number }
 
@@ -17,8 +19,9 @@ const p = (point: Point) => `${point.x.toFixed(2)} ${point.y.toFixed(2)}`
 
 /*
  * Fixed, curved iris leaves. Neighboring leaves share exactly the same
- * Bézier edge at rest. Only the rigid group's translation changes when
- * scrolling, so the blade, outline and printed lettering travel together.
+ * Bézier edge at rest. Each rigid leaf swivels about its own hidden hinge
+ * outside the frame, like an iris mechanism. The outline, metal surface
+ * and printed lettering rotate together without stretching or morphing.
  */
 function bladeGeometry(cx: number, cy: number, outer: number, i: number) {
   function seam(index: number) {
@@ -34,8 +37,8 @@ function bladeGeometry(cx: number, cy: number, outer: number, i: number) {
   const start = seam(i), next = seam(i + 1)
   return {
     path: `M ${p(tip)} C ${p(start.control1)} ${p(start.control2)} ${p(start.end)} A ${outer} ${outer} 0 0 1 ${p(next.end)} C ${p(next.control2)} ${p(next.control1)} ${p(tip)} Z`,
-    // The direction bisects the curved sides over their full length,
-    // so neighboring pieces separate instead of sliding over one another.
+    // The hinge is placed tangentially to this direction so the inner tip
+    // sweeps outward in an arc while adjacent leaves separate.
     angle: start.a + .045 + SWEEP * .5,
   }
 }
@@ -102,12 +105,14 @@ export function ShutterIntro({ children, onComplete }: { children: ReactNode; on
   const { width, height } = size
   const cx = width / 2, cy = height / 2
   const diagonal = Math.hypot(cx,cy)
-  const amount = progress * progress * (3 - 2 * progress)
+  // A restrained acceleration at the beginning keeps tiny scroll movements
+  // from jolting the iris. The leaves gain momentum through the mid-sweep.
+  const amount = progress * progress * (2 - progress)
   const outer = diagonal * 2.8
   const font = Math.min(width * .19, height * .19, 178)
   const blades = Array.from({length:BLADES},(_,i)=>bladeGeometry(cx,cy,outer,i))
-  const travel = diagonal * 1.18 * amount
-  const separation = Math.min(1, progress * 4)
+  const rotation = OPEN_ANGLE * amount
+  const separation = Math.min(1, progress * 3)
 
   return (
     <div id="home" ref={wrapper} className="relative" style={{ height: reduced ? '100svh' : '190svh' }}>
@@ -142,9 +147,9 @@ export function ShutterIntro({ children, onComplete }: { children: ReactNode; on
                 {blades.map((blade,i)=>(
                   <linearGradient key={i} id={`${id}-metal-${i}`} gradientUnits="userSpaceOnUse"
                     x1={cx} y1={cy} x2={cx+Math.cos(blade.angle)*diagonal} y2={cy+Math.sin(blade.angle)*diagonal}>
-                    <stop offset="0%" stopColor="#111213"/>
-                    <stop offset="48%" stopColor="#0d0e0e"/>
-                    <stop offset="100%" stopColor="#080808"/>
+                    <stop offset="0%" stopColor="#131516"/>
+                    <stop offset="48%" stopColor="#0e1011"/>
+                    <stop offset="100%" stopColor="#080909"/>
                   </linearGradient>
                 ))}
                 {blades.map((blade,i)=>(
@@ -157,18 +162,19 @@ export function ShutterIntro({ children, onComplete }: { children: ReactNode; on
                   there is no covering mask: true gaps expose the hero. */}
               {progress < .001 && <rect width={width} height={height} fill="#080808"/>}
               {blades.map((blade,i)=>{
-                const tx = Math.cos(blade.angle)*travel
-                const ty = Math.sin(blade.angle)*travel
+                // A fixed off-screen pivot creates real circular motion of
+                // every point on the blade, including the gold wordmark.
+                const pivot = polar(cx, cy, diagonal * 1.12, blade.angle + Math.PI / 2 + PIVOT_OFFSET)
                 return (
-                  <g key={i} data-shutter-blade={i} transform={`translate(${tx} ${ty})`}>
+                  <g key={i} data-shutter-blade={i} transform={`rotate(${rotation.toFixed(3)} ${pivot.x.toFixed(2)} ${pivot.y.toFixed(2)})`}>
                     <path d={blade.path} fill={`url(#${id}-metal-${i})`}/>
                     <g clipPath={`url(#${id}-clip-${i})`}>
                       <use href={`#${id}-letters`} fill={`url(#${id}-gold)`}/>
                       <use href={`#${id}-letters`} fill={`url(#${id}-shine)`}/>
                     </g>
-                    <path d={blade.path} fill="none" stroke="#66686a"
-                      strokeWidth={.85} strokeLinejoin="miter" strokeMiterlimit={3}
-                      opacity={.23 + .30 * separation}/>
+                    <path d={blade.path} fill="none" stroke="#878b8d"
+                      strokeWidth={.6} strokeLinejoin="miter" strokeMiterlimit={3}
+                      opacity={.075 + .055 * separation}/>
                   </g>
                 )
               })}
